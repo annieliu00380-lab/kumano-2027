@@ -324,7 +324,7 @@
         <section id="schedule" class="py-12 px-4 max-w-5xl mx-auto space-y-10">
             <div class="border-l-4 border-cedar pl-4">
                 <h2 class="font-serif text-2xl font-bold text-cedar">每日詳細行程 (Daily Schedule)</h2>
-                <p class="text-xs text-mist mt-1">包含古道步行段、本宮擊鼓儀式、轉乘節點與 Google 地圖連結</p>
+                <p class="text-xs text-mist mt-1">包含古道步行段、本宮擊鼓儀式、3 月下旬春櫻順遊與 Google 地圖連結</p>
             </div>
 
             <!-- DAY 1 -->
@@ -390,7 +390,7 @@
                             <a href="https://www.google.com/maps/search/?api=1&query=熊野古道+大門坂" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">大門坂</a>
                         </div>
                         <div class="bg-[#eef3ef] p-2.5 rounded-lg border border-moss/25 text-cedar font-semibold my-1 flex flex-wrap justify-between items-center gap-2">
-                            <span>10:00 熊野那智大社（押印參拜）➔ 10:40 往飛龍神社 ➔ 11:00 飛龍神社（押印）</span>
+                            <span>10:00 熊野那智大社（押印參拜・留意三重塔與境內春櫻）➔ 10:40 往飛龍神社 ➔ 11:00 飛龍神社（押印）</span>
                             <div class="flex gap-1.5">
                                 <a href="https://www.google.com/maps/search/?api=1&query=熊野那智大社" target="_blank" class="text-xs bg-cedar hover:bg-moss text-ivory px-2.5 py-1 rounded transition">那智大社</a>
                                 <a href="https://www.google.com/maps/search/?api=1&query=飛龍神社+那智瀑布" target="_blank" class="text-xs bg-cedar hover:bg-moss text-ivory px-2.5 py-1 rounded transition">飛龍神社</a>
@@ -403,7 +403,7 @@
                             </a>
                         </div>
                         <div class="flex justify-between items-center gap-2">
-                            <div><span class="font-bold text-cedar">13:26 - 14:03</span> 搭巴士至熊野速玉大社參拜押印。</div>
+                            <div><span class="font-bold text-cedar">13:26 - 14:03</span> 搭巴士至熊野速玉大社參拜押印（新宮周邊亦可留意丹鶴城公園春櫻花況）。</div>
                             <a href="https://www.google.com/maps/search/?api=1&query=熊野速玉大社" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">速玉大社</a>
                         </div>
                         <div class="bg-washi p-2.5 rounded-lg border border-[#e3ddd0]">
@@ -475,7 +475,7 @@
                             <p class="text-ink leading-relaxed">
                                 1. 至【世界遺產熊野本宮館】出示「西班牙證書 + 押印帳」審核，領取<strong class="text-cedar">雙朝聖證書與紀念徽章</strong>。<br>
                                 2. 至【熊野本宮大社 社務所】出示證書領取專屬禮品，並於【拜殿（黎明殿）外西側簷下】進行<strong class="text-vermilion">祈福擊太鼓儀式</strong>。<br>
-                                3. 順遊【大齋原】巨大鳥居，隨後前往公車站搭車往新宮站（或 3 人分攤計程車趕車）。
+                                3. 順遊【大齋原】巨大鳥居（3 月下旬河畔與舊社地一帶有機會遇見初開櫻花），隨後前往公車站搭車往新宮站（或 3 人分攤計程車趕車）。
                             </p>
                         </div>
 
@@ -512,7 +512,7 @@
                 </div>
                 <div class="p-5 text-sm text-ink space-y-3">
                     <div class="flex justify-between items-center gap-2">
-                        <p>• 晨間飯店退房，前往參觀【和歌山城】天守閣與庭園。</p>
+                        <p>• 晨間飯店退房，前往參觀【和歌山城】天守閣與庭園（3 月下旬為城內約 600 株櫻花漸開至初綻期，適合順遊賞櫻）。</p>
                         <a href="https://www.google.com/maps/search/?api=1&query=和歌山城" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">和歌山城</a>
                     </div>
                     <p>• 搭乘電車前往關西國際機場，辦理登機手續，搭機返台，圓滿完成雙朝聖證書與本宮擊鼓之旅！</p>
@@ -537,7 +537,7 @@
                 <form id="checkin-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" onsubmit="addCheckin(event)">
                     <div>
                         <label class="block text-mist mb-1 font-medium">行程日別</label>
-                        <select id="ci-day" onchange="updateCheckinSpots()" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
+                        <select id="ci-day" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
                             <option value="D1">D1 (3/25) 紀伊勝浦</option>
                             <option value="D2">D2 (3/26) 那智・速玉・湯之峰</option>
                             <option value="D3" selected>D3 (3/27) 發心門・本宮擊鼓</option>
@@ -1190,5 +1190,7 @@
     </script>
 </body>
 </html>
+
+
 
 
