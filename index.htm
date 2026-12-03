@@ -4,55 +4,84 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>熊野古道2027 雙朝聖證書與擊鼓祈福之旅 (2027/3/25 - 3/28)</title>
+    <!-- Google Fonts: Noto Serif TC + Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        washi: '#f5f1e8',
+                        ivory: '#fffdf9',
+                        cedar: '#1f3a2d',
+                        moss: '#2f5241',
+                        vermilion: '#b83b2a',
+                        bronze: '#a87c32',
+                        ink: '#1e2421',
+                        mist: '#5f6b63',
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         section {
-            scroll-margin-top: 80px;
+            scroll-margin-top: 84px;
+        }
+        body {
+            background-color: #f5f1e8;
+            color: #1e2421;
+            background-image: radial-gradient(rgba(31, 58, 45, 0.045) 1px, transparent 0);
+            background-size: 24px 24px;
         }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col relative">
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-cedar selection:text-ivory">
 
     <!-- Sticky Navigation Bar -->
-    <header class="fixed top-0 left-0 w-full bg-slate-900/90 backdrop-blur-md border-b border-slate-800 z-50">
+    <header class="fixed top-0 left-0 w-full bg-ivory/95 backdrop-blur-md border-b border-[#dcd5c5] z-50 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="#home" class="flex items-center gap-2 font-bold text-lg text-emerald-400 hover:text-emerald-300 transition">
-                <i class="fa-solid fa-torii-gate text-xl"></i>
-                <span>熊野古道2027</span>
+            <a href="#home" class="flex items-center gap-2.5 font-serif font-bold text-lg text-cedar hover:text-vermilion transition">
+                <span class="w-8 h-8 rounded-full bg-cedar text-ivory flex items-center justify-center text-sm shadow-sm">
+                    <i class="fa-solid fa-torii-gate"></i>
+                </span>
+                <span>熊野古道 2027</span>
             </a>
 
             <!-- Desktop Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-300">
-                <a href="#home" class="hover:text-emerald-400 transition py-1"><i class="fa-solid fa-house mr-1"></i>首頁</a>
-                <a href="#overview" class="hover:text-emerald-400 transition py-1"><i class="fa-solid fa-compass mr-1"></i>行程總覽</a>
-                <a href="#schedule" class="hover:text-emerald-400 transition py-1"><i class="fa-solid fa-calendar-days mr-1"></i>每日詳細</a>
-                <a href="#expense" class="hover:text-emerald-400 transition py-1"><i class="fa-solid fa-calculator mr-1"></i>分帳記帳</a>
-                <a href="#gallery" class="hover:text-emerald-400 transition py-1"><i class="fa-solid fa-camera mr-1"></i>相片收藏</a>
-                <a href="#transport" class="hover:text-emerald-400 transition py-1"><i class="fa-solid fa-bus mr-1"></i>交通與地圖</a>
-                <!-- ChatGPT Quick Translator Link -->
-                <a href="https://chatgpt.com/?q=%E8%AB%8B%E6%90%B5%E4%BB%BB%E6%88%91%E7%9A%84%E7%B1%B3%E7%94%B1%E6%97 me%E6%97%A5%E6%9C%AC%E9%9A%A8%E8%A1%8C%E5%8F%A3%E8%AD%AF%E5%93%A1%EF%BC%8C%E5%B0%87%E6%88%91%E8%AA%AA%E7%9A%84%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AD%AF%E7%82%BA%E8%87%AA%E7%84%B6%E6%97%A5%E6%96%87%EF%BC%8C%E6%88%96%E5%B0%87%E6%97%A5%E6%96%87%E7%BF%BB%E8%AD%AF%E7%82%BA%E4%B8%AD%E6%96%87%E3%80%82" target="_blank" class="bg-emerald-600/30 hover:bg-emerald-600 border border-emerald-500/50 text-emerald-300 hover:text-white px-3 py-1 rounded-lg transition flex items-center gap-1.5 text-xs">
-                    <i class="fa-solid fa-language text-sm"></i> ChatGPT 口譯
-                </a>
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-mist">
+                <a href="#home" class="hover:text-cedar transition py-1"><i class="fa-solid fa-house mr-1 text-bronze"></i>首頁</a>
+                <a href="#transit" class="hover:text-cedar transition py-1"><i class="fa-solid fa-train-subway mr-1 text-bronze"></i>車班與天氣</a>
+                <a href="#schedule" class="hover:text-cedar transition py-1"><i class="fa-solid fa-calendar-days mr-1 text-bronze"></i>每日行程</a>
+                <a href="#checkin" class="hover:text-cedar transition py-1"><i class="fa-solid fa-camera-retro mr-1 text-vermilion"></i>朝聖打卡</a>
+                <a href="#expense" class="hover:text-cedar transition py-1"><i class="fa-solid fa-calculator mr-1 text-bronze"></i>分帳記帳</a>
+                <a href="#gear" class="hover:text-cedar transition py-1"><i class="fa-solid fa-list-check mr-1 text-bronze"></i>準備清單</a>
             </nav>
 
             <!-- Mobile Menu Button -->
-            <button id="menu-btn" onclick="toggleMenu()" class="lg:hidden text-slate-300 hover:text-white text-xl p-2 focus:outline-none">
+            <button id="menu-btn" onclick="toggleMenu()" class="lg:hidden text-cedar hover:text-vermilion text-xl p-2 focus:outline-none">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-slate-800 border-b border-slate-700 px-4 py-3 space-y-2 text-slate-200">
-            <a href="#home" onclick="closeMenu()" class="block py-2 hover:text-emerald-400"><i class="fa-solid fa-house mr-2"></i>首頁</a>
-            <a href="#overview" onclick="closeMenu()" class="block py-2 hover:text-emerald-400"><i class="fa-solid fa-compass mr-2"></i>行程總覽</a>
-            <a href="#schedule" onclick="closeMenu()" class="block py-2 hover:text-emerald-400"><i class="fa-solid fa-calendar-days mr-2"></i>每日詳細行程</a>
-            <a href="#expense" onclick="closeMenu()" class="block py-2 hover:text-emerald-400"><i class="fa-solid fa-calculator mr-2"></i>每日分帳記帳</a>
-            <a href="#gallery" onclick="closeMenu()" class="block py-2 hover:text-emerald-400"><i class="fa-solid fa-camera mr-2"></i>相片收藏夾</a>
-            <a href="#transport" onclick="closeMenu()" class="block py-2 hover:text-emerald-400"><i class="fa-solid fa-bus mr-2"></i>交通與地圖</a>
-            <a href="https://chatgpt.com/?q=%E8%AB%8B%E6%90%B5%E4%BB%BB%E6%88%91%E7%9A%84%E6%97%A5%E6%9C%AC%E9%9A%A8%E8%A1%8C%E5%8F%A3%E8%AD%AF%E5%93%A1%EF%BC%8C%E5%B0%87%E6%88%91%E8%AA%AA%E7%9A%84%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AD%AF%E7%82%BA%E8%87%AA%E7%84%B6%E6%97%A5%E6%96%87%EF%BC%8C%E6%88%96%E5%B0%87%E6%97%A5%E6%96%87%E7%BF%BB%E8%AD%AF%E7%82%BA%E4%B8%AD%E6%96%87%E3%80%82" target="_blank" class="block py-2 text-emerald-400 font-bold"><i class="fa-solid fa-language mr-2"></i>開啟 ChatGPT 日文隨行口譯</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-b border-[#dcd5c5] px-4 py-3 space-y-2 text-ink text-sm">
+            <a href="#home" onclick="closeMenu()" class="block py-1.5 hover:text-cedar"><i class="fa-solid fa-house mr-2 text-bronze"></i>首頁</a>
+            <a href="#transit" onclick="closeMenu()" class="block py-1.5 hover:text-cedar"><i class="fa-solid fa-train-subway mr-2 text-bronze"></i>車班查詢與當日天氣</a>
+            <a href="#schedule" onclick="closeMenu()" class="block py-1.5 hover:text-cedar"><i class="fa-solid fa-calendar-days mr-2 text-bronze"></i>每日詳細行程</a>
+            <a href="#checkin" onclick="closeMenu()" class="block py-1.5 hover:text-cedar"><i class="fa-solid fa-camera-retro mr-2 text-vermilion"></i>每日朝聖補打卡與照片</a>
+            <a href="#expense" onclick="closeMenu()" class="block py-1.5 hover:text-cedar"><i class="fa-solid fa-calculator mr-2 text-bronze"></i>每日分帳記帳</a>
+            <a href="#gear" onclick="closeMenu()" class="block py-1.5 hover:text-cedar"><i class="fa-solid fa-list-check mr-2 text-bronze"></i>雙朝聖準備清單</a>
         </div>
     </header>
 
@@ -60,84 +89,185 @@
     <main class="flex-grow pt-16">
 
         <!-- SECTION 1: HOME (HERO) -->
-        <section id="home" class="relative py-16 px-4 bg-gradient-to-b from-slate-800 to-slate-900 border-b border-slate-800">
+        <section id="home" class="relative py-14 px-4 bg-gradient-to-b from-[#ebe4d5] via-washi to-washi border-b border-[#dcd5c5]">
             <div class="max-w-4xl mx-auto text-center space-y-6">
-                <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold px-3 py-1.5 rounded-full">
-                    <i class="fa-solid fa-calendar"></i> 2027/3/25 (四) – 3/28 (日) 4天3夜
+                <div class="inline-flex items-center gap-2 bg-cedar text-ivory text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm">
+                    <i class="fa-solid fa-calendar text-amber-300"></i> 2027/3/25 (四) – 3/28 (日) 4天3夜・熊野古道山林朝聖
                 </div>
-                <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                    熊野古道2027<br><span class="text-emerald-400">雙朝聖證書與擊鼓祈福之旅</span>
+                <h1 class="font-serif text-3xl sm:text-5xl font-black text-cedar tracking-tight leading-tight">
+                    熊野古道 2027<br><span class="text-vermilion">雙朝聖證書與本宮擊鼓祈福</span>
                 </h1>
-                <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
-                    紀伊勝浦 ➔ 大門坂 ➔ 那智大社 ➔ 飛龍神社 ➔ 速玉大社 ➔ 湯之峰溫泉 ➔ 發心門王子 ➔ 本宮大社擊鼓
+                <p class="text-mist text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                    紀伊勝浦 ➔ 大門坂苔石 ➔ 那智大社 ➔ 速玉大社 ➔ 湯之峰古湯 ➔ 發心門王子 ➔ 本宮大社黎明殿擊鼓
                 </p>
 
-                <!-- Global Progress Bar Widget -->
-                <div class="bg-slate-800/90 p-4 rounded-xl border border-slate-700 max-w-xl mx-auto space-y-2">
-                    <div class="flex justify-between items-center text-xs">
-                        <span class="text-slate-300 font-bold"><i class="fa-solid fa-bars-progress text-emerald-400 mr-1.5"></i>行程完成進度</span>
-                        <span id="overall-progress-text" class="text-emerald-400 font-bold">0% (0/4 天)</span>
+                <!-- Key Stat Badges -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-3xl mx-auto text-left">
+                    <div class="bg-ivory p-3.5 rounded-xl border border-[#dcd5c5] shadow-sm">
+                        <div class="text-xs text-mist">首日住宿</div>
+                        <div class="text-sm sm:text-base font-bold text-cedar mt-0.5">Oyado Hana (勝浦)</div>
                     </div>
-                    <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden border border-slate-700">
-                        <div id="overall-progress-bar" class="bg-emerald-500 h-full transition-all duration-500 w-0"></div>
+                    <div class="bg-ivory p-3.5 rounded-xl border border-[#dcd5c5] shadow-sm">
+                        <div class="text-xs text-mist">D3 本宮祈福儀式</div>
+                        <div class="text-sm sm:text-base font-bold text-vermilion mt-0.5">雙朝聖領證 &amp; 擊鼓</div>
+                    </div>
+                    <div class="bg-ivory p-3.5 rounded-xl border border-[#dcd5c5] shadow-sm">
+                        <div class="text-xs text-mist">返程黑潮號（暫定）</div>
+                        <div class="text-sm sm:text-base font-bold text-bronze mt-0.5">黑潮30號 (新宮 15:04)</div>
+                    </div>
+                    <div class="bg-ivory p-3.5 rounded-xl border border-[#dcd5c5] shadow-sm">
+                        <div class="text-xs text-mist">行李策略</div>
+                        <div class="text-sm sm:text-base font-bold text-moss mt-0.5">勝浦寄放 ➔ 新宮鎖櫃</div>
                     </div>
                 </div>
 
-                <!-- Key Stat Badges -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-3xl mx-auto text-left">
-                    <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
-                        <div class="text-xs text-slate-400">核心任務</div>
-                        <div class="text-base font-bold text-emerald-400 mt-0.5">雙朝聖證書 + 黎明殿擊鼓</div>
+                <!-- Quick Navigation Pills -->
+                <div class="pt-4 flex flex-wrap justify-center gap-2">
+                    <a href="#transit" class="px-3.5 py-1.5 bg-cedar text-ivory hover:bg-moss text-xs font-semibold rounded-lg transition shadow-sm"><i class="fa-solid fa-magnifying-glass mr-1"></i>即時車班 &amp; 天氣查詢</a>
+                    <a href="#day1" class="px-3.5 py-1.5 bg-ivory hover:bg-cedar hover:text-ivory text-cedar text-xs font-semibold rounded-lg border border-[#cfc7b6] transition shadow-sm">D1 紀伊勝浦</a>
+                    <a href="#day2" class="px-3.5 py-1.5 bg-ivory hover:bg-cedar hover:text-ivory text-cedar text-xs font-semibold rounded-lg border border-[#cfc7b6] transition shadow-sm">D2 那智・速玉・湯之峰</a>
+                    <a href="#day3" class="px-3.5 py-1.5 bg-vermilion/10 hover:bg-vermilion hover:text-ivory text-vermilion text-xs font-bold rounded-lg border border-vermilion/30 transition shadow-sm">D3 發心門・本宮擊鼓</a>
+                    <a href="#checkin" class="px-3.5 py-1.5 bg-ivory hover:bg-vermilion hover:text-ivory text-vermilion text-xs font-semibold rounded-lg border border-vermilion/30 transition shadow-sm"><i class="fa-solid fa-camera mr-1"></i>打卡與相簿</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: TRANSIT QUERY & DAILY WEATHER -->
+        <section id="transit" class="py-12 px-4 max-w-5xl mx-auto space-y-8">
+            <div class="border-l-4 border-cedar pl-4">
+                <h2 class="font-serif text-2xl font-bold text-cedar">即時車班查詢與每日當日天氣 (Transit &amp; Weather)</h2>
+                <p class="text-xs text-mist mt-1">出發與旅途中一鍵查詢 JR／巴士時刻表，並即時掌握 D1–D4 各地天氣與降雨機率</p>
+            </div>
+
+            <!-- 2A: Live Transit Query Tool -->
+            <div class="bg-ivory p-6 rounded-2xl border border-[#dcd5c5] shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e3ddd0] pb-3">
+                    <h3 class="font-serif font-bold text-lg text-cedar flex items-center gap-2">
+                        <i class="fa-solid fa-train-subway text-vermilion"></i>
+                        <span>JR 特急黑潮號 &amp; 熊野巴士車班查詢器</span>
+                    </h3>
+                    <span class="text-[11px] bg-[#fdf6e7] text-bronze border border-bronze/30 px-2.5 py-1 rounded-full font-semibold">
+                        2027/2/25–27 10:00 (JST) 開放搶劃指定席
+                    </span>
+                </div>
+
+                <!-- Interactive Search Form -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                    <div>
+                        <label class="block text-mist mb-1 font-medium">快速帶入行程區間</label>
+                        <select id="route-preset" onchange="applyRoutePreset()" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
+                            <option value="custom">-- 自訂起訖站 --</option>
+                            <option value="kix-kiikatsuura" selected>D1 關西機場 ➔ 紀伊勝浦</option>
+                            <option value="hineno-kiikatsuura">D1 日根野 ➔ 紀伊勝浦</option>
+                            <option value="kiikatsuura-shingu">D2 紀伊勝浦 ➔ 新宮</option>
+                            <option value="shingu-wakayama">D3 新宮 ➔ 和歌山 (黑潮號)</option>
+                            <option value="wakayama-kix">D4 和歌山 ➔ 關西機場</option>
+                        </select>
                     </div>
-                    <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
-                        <div class="text-xs text-slate-400">關鍵鐵道</div>
-                        <div class="text-base font-bold text-amber-400 mt-0.5">JR 特急黑潮號 (Kuroshio)</div>
+                    <div>
+                        <label class="block text-mist mb-1 font-medium">出發站 (日文站名)</label>
+                        <input type="text" id="transit-from" value="関西空港" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
                     </div>
-                    <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
-                        <div class="text-xs text-slate-400">世界遺產古湯</div>
-                        <div class="text-base font-bold text-sky-400 mt-0.5">湯之峰溫泉 (J-Hoppers)</div>
+                    <div>
+                        <label class="block text-mist mb-1 font-medium">抵達站 (日文站名)</label>
+                        <input type="text" id="transit-to" value="紀伊勝浦" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
                     </div>
-                    <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
-                        <div class="text-xs text-slate-400">行李策略</div>
-                        <div class="text-base font-bold text-purple-400 mt-0.5">勝浦/新宮寄物 + 輕裝過夜</div>
+                    <div>
+                        <label class="block text-mist mb-1 font-medium">乘車日期</label>
+                        <input type="date" id="transit-date" value="2027-03-25" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
+                    </div>
+                    <div>
+                        <label class="block text-mist mb-1 font-medium">出發時間</label>
+                        <input type="time" id="transit-time" value="12:30" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
+                    </div>
+                </div>
+
+                <!-- Action Query Buttons -->
+                <div class="flex flex-wrap gap-2.5 pt-1 text-xs">
+                    <button type="button" onclick="searchYahooTransit()" class="bg-cedar hover:bg-moss text-ivory font-bold px-4 py-2.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass"></i> Yahoo! 乘換案內即時查班次
+                    </button>
+                    <a href="https://www.westjr.co.jp/travel-information/tc/plan-your-trip/routes-schedule/" target="_blank" class="bg-washi hover:bg-cedar hover:text-ivory text-cedar font-semibold px-3.5 py-2.5 rounded-lg border border-[#cfc7b6] transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-train"></i> JR 西日本路線・時刻表官網
+                    </a>
+                    <a href="https://www.westjr.co.jp/global/tc/" target="_blank" class="bg-vermilion/10 hover:bg-vermilion hover:text-ivory text-vermilion font-bold px-3.5 py-2.5 rounded-lg border border-vermilion/30 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-ticket"></i> JR-WEST 線上訂票劃位
+                    </a>
+                    <a href="https://www.kumanogobo.com/rosenbus/" target="_blank" class="bg-washi hover:bg-cedar hover:text-ivory text-cedar font-semibold px-3.5 py-2.5 rounded-lg border border-[#cfc7b6] transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-bus"></i> 熊野御坊南海巴士時刻表
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2B: Daily Weather Forecast Cards -->
+            <div class="bg-ivory p-6 rounded-2xl border border-[#dcd5c5] shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e3ddd0] pb-3">
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-cedar flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-sun-rain text-bronze"></i>
+                            <span>每日所在地區即時／當日天氣狀況 (D1 – D4)</span>
+                        </h3>
+                        <p class="text-[11px] text-mist mt-0.5">自動連線 Open-Meteo 氣象資料顯示今日與未來預報；出發前 14 天內可直接對照當地實況</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="loadAllWeather()" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar border border-[#cfc7b6] px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+                            <i class="fa-solid fa-arrows-rotate"></i> 重新整理天氣
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4-Day Weather Grid -->
+                <div id="weather-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Populated via JavaScript -->
+                </div>
+
+                <!-- Official Japan Weather Links -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] text-mist">
+                    <span>日本氣象協會 tenki.jp 兩週精準預報直達：</span>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="https://tenki.jp/forecast/6/33/6520/30421/10days.html" target="_blank" class="text-cedar hover:text-vermilion underline font-medium">那智勝浦町 2 週天氣</a>
+                        <span>•</span>
+                        <a href="https://tenki.jp/leisure/6/33/223/32428/" target="_blank" class="text-cedar hover:text-vermilion underline font-medium">世界遺產熊野本宮館天氣</a>
+                        <span>•</span>
+                        <a href="https://tenki.jp/forecast/6/33/6510/30201/10days.html" target="_blank" class="text-cedar hover:text-vermilion underline font-medium">和歌山市 2 週天氣</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 2: OVERVIEW & DUAL PILGRIMAGE PROCESS -->
+        <!-- SECTION 3: OVERVIEW & DUAL PILGRIMAGE -->
         <section id="overview" class="py-12 px-4 max-w-5xl mx-auto space-y-8">
-            <div class="border-l-4 border-emerald-500 pl-4">
-                <h2 class="text-2xl font-bold text-white">行程總覽與雙朝聖申辦 (Overview)</h2>
-                <p class="text-xs text-slate-400 mt-1">結合熊野三山參拜與西班牙聖雅各之路靈魂交會的旅程</p>
+            <div class="border-l-4 border-vermilion pl-4">
+                <h2 class="font-serif text-2xl font-bold text-cedar">行程總覽與雙朝聖擊鼓儀式</h2>
+                <p class="text-xs text-mist mt-1">跨越聖雅各之路與熊野古道雙重朝聖認定，於本宮神域敲響祈福太鼓</p>
             </div>
 
             <!-- Dual Pilgrim Special Box -->
-            <div class="bg-gradient-to-br from-emerald-950/80 to-slate-800 p-6 rounded-2xl border border-emerald-600/40 space-y-4">
-                <h3 class="font-bold text-lg text-emerald-300 flex items-center gap-2">
-                    <i class="fa-solid fa-certificate text-xl text-emerald-400"></i>
-                    <span>雙朝聖證書 (Dual Pilgrim Certificate) 申辦與擊鼓流程</span>
+            <div class="bg-ivory p-6 rounded-2xl border border-[#dcd5c5] shadow-sm space-y-4">
+                <h3 class="font-serif font-bold text-lg text-cedar flex items-center gap-2">
+                    <i class="fa-solid fa-drum text-xl text-vermilion"></i>
+                    <span>雙朝聖證書 (Dual Pilgrim Certificate) 申辦與黎明殿擊鼓流程</span>
                 </h3>
-                <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/60 space-y-2">
-                        <div class="font-bold text-emerald-400 flex items-center gap-1.5">
-                            <span class="w-5 h-5 bg-emerald-500 text-slate-950 rounded-full flex items-center justify-center font-extrabold text-xs">1</span>
+                <div class="grid md:grid-cols-2 gap-4 text-xs text-ink">
+                    <div class="bg-washi/80 p-4 rounded-xl border border-[#e3ddd0] space-y-2">
+                        <div class="font-bold text-cedar flex items-center gap-1.5 text-sm">
+                            <span class="w-5 h-5 bg-cedar text-ivory rounded-full flex items-center justify-center font-bold text-xs">1</span>
                             審核與領證：世界遺產熊野本宮館
                         </div>
-                        <p class="leading-relaxed text-slate-300">
-                            • <strong>位置：</strong>位於熊野本宮大社公車總站旁、大社大鳥居正對面。<br>
-                            • <strong>流程：</strong>至觀光服務櫃檯出示「西班牙聖雅各之路證書」與「熊野古道集章本」供館員審核，填寫資料即可獲頒專屬雙朝聖證書與紀念胸章。
+                        <p class="leading-relaxed text-mist">
+                            • <strong class="text-ink">位置：</strong>熊野本宮大社公車總站旁、大社大鳥居正對面。<br>
+                            • <strong class="text-ink">流程：</strong>出示「西班牙聖雅各之路證書」與「熊野古道押印帳」供館員審核，填寫登記後領取雙朝聖證書與紀念徽章。
                         </p>
                     </div>
 
-                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/60 space-y-2">
-                        <div class="font-bold text-amber-400 flex items-center gap-1.5">
-                            <span class="w-5 h-5 bg-amber-500 text-slate-950 rounded-full flex items-center justify-center font-extrabold text-xs">2</span>
+                    <div class="bg-[#fdf4f2] p-4 rounded-xl border border-vermilion/25 space-y-2">
+                        <div class="font-bold text-vermilion flex items-center gap-1.5 text-sm">
+                            <span class="w-5 h-5 bg-vermilion text-ivory rounded-full flex items-center justify-center font-bold text-xs">2</span>
                             祈福擊鼓儀式：熊野本宮大社
                         </div>
-                        <p class="leading-relaxed text-slate-300">
-                            • <strong>地點：</strong>熊野本宮大社 拜殿（黎明殿）外西側簷下。<br>
-                            • <strong>流程：</strong>領取證書後至大社社務所出示，館方安排領取專屬禮品，並由專人引導至指定地點進行祈福擊太鼓儀式。
+                        <p class="leading-relaxed text-mist">
+                            • <strong class="text-ink">地點：</strong>熊野本宮大社 拜殿（黎明殿）外西側簷下。<br>
+                            • <strong class="text-ink">流程：</strong>持證書至大社社務所出示領取專屬禮品，並由社方引導至指定位置進行雙朝聖祈福擊太鼓儀式。
                         </p>
                     </div>
                 </div>
@@ -146,155 +276,162 @@
             <!-- Accommodation & Luggage Grid -->
             <div class="grid md:grid-cols-2 gap-6">
                 <!-- Summary Card 1: Tickets -->
-                <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700 space-y-3">
-                    <h3 class="font-bold text-sky-400 flex items-center gap-2">
-                        <i class="fa-solid fa-ticket"></i> 關鍵車票與預訂狀態
+                <div class="bg-ivory p-5 rounded-2xl border border-[#dcd5c5] shadow-sm space-y-3">
+                    <h3 class="font-bold text-cedar flex items-center gap-2">
+                        <i class="fa-solid fa-ticket text-bronze"></i> 關鍵車票與搶劃時程
                     </h3>
-                    <ul class="text-xs text-slate-300 space-y-2">
-                        <li class="flex justify-between items-center border-b border-slate-700/50 pb-1.5">
-                            <span>D1 JR 特急黑潮號 (關西機場 ➔ 紀伊勝浦)</span>
-                            <a href="https://www.jr-odekake.net/goyoyaku/e5489/" target="_blank" class="text-amber-400 font-bold hover:underline flex items-center gap-1">
-                                JR e5489 預約 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
+                    <ul class="text-xs text-ink space-y-2">
+                        <li class="flex justify-between items-center border-b border-[#ebe5d8] pb-1.5 gap-2">
+                            <span>D1 特急黑潮號 (日根野 12:57 ➔ 紀伊勝浦)</span>
+                            <span class="text-vermilion font-bold shrink-0">2027/2/25 10:00 (JST)</span>
                         </li>
-                        <li class="flex justify-between items-center border-b border-slate-700/50 pb-1.5">
+                        <li class="flex justify-between items-center border-b border-[#ebe5d8] pb-1.5 gap-2">
                             <span>D2 湯之峰晚餐「湯垢離 You Got It Bar」</span>
-                            <span class="text-rose-400 font-bold flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> 尚未預約</span>
+                            <span class="text-moss font-bold shrink-0">免預約・現場用餐</span>
                         </li>
-                        <li class="flex justify-between items-center border-b border-slate-700/50 pb-1.5">
-                            <span>D3 JR 特急黑潮號 30號 (新宮 15:04 ➔ 和歌山 18:35)</span>
-                            <span class="text-sky-400 font-bold">火車上享用晚餐輕食</span>
+                        <li class="flex justify-between items-center border-b border-[#ebe5d8] pb-1.5 gap-2">
+                            <span>D3 特急くろしお 30号 (新宮 15:04 ➔ 和歌山)</span>
+                            <span class="text-vermilion font-bold shrink-0">2027/2/27 10:00 (JST)</span>
                         </li>
                     </ul>
+                    <div class="bg-washi border border-[#dfd8c8] p-2.5 rounded-lg text-[11px] text-ink leading-relaxed">
+                        <i class="fa-solid fa-credit-card text-vermilion mr-1"></i>
+                        <strong>搶位與領票提醒：</strong> 2027 年 2 月 25 日至 27 日每日 <strong>日本時間 10:00（台灣時間 09:00）</strong> 開放 1 個月後指定席搶劃（先核對 2026 年 12 月 2027 春季改點）；至車站售票機領票時<strong>務必攜帶原付款實體信用卡與護照</strong>。
+                    </div>
                 </div>
 
                 <!-- Summary Card 2: Lodging & Luggage -->
-                <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700 space-y-3">
-                    <h3 class="font-bold text-purple-400 flex items-center gap-2">
-                        <i class="fa-solid fa-hotel"></i> 住宿與行李配置
+                <div class="bg-ivory p-5 rounded-2xl border border-[#dcd5c5] shadow-sm space-y-3">
+                    <h3 class="font-bold text-cedar flex items-center gap-2">
+                        <i class="fa-solid fa-hotel text-moss"></i> 住宿與行李配置
                     </h3>
-                    <ul class="text-xs text-slate-300 space-y-2">
-                        <li class="border-b border-slate-700/50 pb-1.5">
-                            <span class="text-slate-400">D1 (3/25)：</span>紀伊勝浦 Oyado Hana
+                    <ul class="text-xs text-ink space-y-2">
+                        <li class="border-b border-[#ebe5d8] pb-1.5">
+                            <span class="text-mist">D1 (3/25)：</span>紀伊勝浦 Oyado Hana (花旅館)
                         </li>
-                        <li class="border-b border-slate-700/50 pb-1.5">
-                            <span class="text-slate-400">D2 (3/26)：</span>湯之峰溫泉 J-Hoppers <span class="text-amber-400">(大行李鎖新宮站置物櫃，攜輕裝過夜)</span>
+                        <li class="border-b border-[#ebe5d8] pb-1.5">
+                            <span class="text-mist">D2 (3/26)：</span>湯之峰溫泉 J-Hoppers <span class="text-bronze font-semibold">(勝浦寄物 ➔ 下午取件轉新宮站鎖櫃)</span>
                         </li>
-                        <li class="border-b border-slate-700/50 pb-1.5">
-                            <span class="text-slate-400">D3 (3/27)：</span>和歌山東橫 Inn <span class="text-emerald-400">(新宮站取大行李後搭火車前往)</span>
+                        <li class="border-b border-[#ebe5d8] pb-1.5">
+                            <span class="text-mist">D3 (3/27)：</span>和歌山東橫 Inn <span class="text-moss font-semibold">(新宮站取大行李搭黑潮30號)</span>
                         </li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 3: DAILY DETAILED SCHEDULE -->
+        <!-- SECTION 4: DAILY DETAILED SCHEDULE -->
         <section id="schedule" class="py-12 px-4 max-w-5xl mx-auto space-y-10">
-            <div class="border-l-4 border-emerald-500 pl-4">
-                <h2 class="text-2xl font-bold text-white">每日詳細行程 (Daily Schedule)</h2>
-                <p class="text-xs text-slate-400 mt-1">包含時刻表、轉乘細節、蓋章點與每日進度追蹤</p>
+            <div class="border-l-4 border-cedar pl-4">
+                <h2 class="font-serif text-2xl font-bold text-cedar">每日詳細行程 (Daily Schedule)</h2>
+                <p class="text-xs text-mist mt-1">包含古道步行段、本宮擊鼓儀式、轉乘節點與 Google 地圖連結</p>
             </div>
 
             <!-- DAY 1 -->
-            <div id="day1" class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden shadow-xl">
-                <div class="bg-sky-900/60 p-4 sm:p-5 border-b border-sky-700/50 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+            <div id="day1" class="bg-ivory rounded-2xl border border-[#dcd5c5] overflow-hidden shadow-sm">
+                <div class="bg-[#e8e0cf] p-4 sm:p-5 border-b border-[#dcd5c5] flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-950 px-2.5 py-1 rounded-md border border-sky-700/50">Day 1 | 3/25 (四)</span>
-                        <h3 class="text-xl font-bold text-white mt-1">台北 ➔ 關西國際機場 ➔ 紀伊勝浦</h3>
+                        <span class="text-xs font-bold tracking-wider text-cedar bg-ivory px-2.5 py-1 rounded-md border border-[#cfc7b6]">Day 1 | 3/25 (四)</span>
+                        <h3 class="font-serif text-xl font-bold text-cedar mt-1.5">台灣 ➔ 關西機場 ➔ 日根野轉乘黑潮號 ➔ 紀伊勝浦</h3>
                     </div>
-                    <!-- Status Selector for D1 -->
-                    <div class="flex items-center gap-3 text-xs">
-                        <span class="text-slate-400">今日進度：</span>
-                        <select id="status-d1" onchange="updateDayStatus('d1', this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-slate-200 focus:outline-none focus:border-emerald-500 font-semibold">
-                            <option value="pending">⏳ 未開始</option>
-                            <option value="in_progress">🏃 進行中</option>
-                            <option value="completed">✅ 已完成</option>
-                        </select>
+                    <div class="text-xs text-mist font-medium">
+                        <i class="fa-solid fa-bed text-cedar"></i> 宿：Oyado Hana (紀伊勝浦)
                     </div>
                 </div>
-                <div class="p-5 space-y-3 text-sm text-slate-300">
-                    <div class="bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl text-amber-300 text-xs flex justify-between items-center">
-                        <span><i class="fa-solid fa-circle-exclamation mr-1"></i> <strong>重要代辦：</strong> 抵達關西機場領取/購買 JR 特急黑潮號車票並劃位。</span>
-                        <a href="https://www.westjr.co.jp/global/tc/ticket/pass/" target="_blank" class="bg-amber-600/30 hover:bg-amber-600 text-amber-200 text-xs px-2 py-1 rounded border border-amber-500/50 shrink-0">JR 西日本官網</a>
-                    </div>
-                    <ul class="space-y-3 text-xs sm:text-sm">
-                        <li class="flex items-start gap-2">
-                            <i class="fa-solid fa-plane-departure text-sky-400 mt-1"></i>
-                            <span><strong>07:00</strong> 台灣桃園國際機場起飛 ➔ 抵達大阪關西國際機場 (KIX)。</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i class="fa-solid fa-train text-sky-400 mt-1"></i>
-                            <span class="flex-grow">搭乘 JR 特急黑潮號 (Kuroshio) 直達紀伊勝浦站，抵達後入住 <strong>Oyado Hana</strong>。</span>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Oyado+Hana+紀伊勝浦" target="_blank" class="text-xs bg-slate-700 hover:bg-emerald-600 text-slate-200 px-2 py-0.5 rounded transition flex items-center gap-1 shrink-0">
+                <div class="p-5 space-y-4 text-sm text-ink">
+                    <div class="space-y-3 border-l-2 border-cedar/40 pl-4 text-xs sm:text-sm">
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-cedar">07:00 - 10:25</span> 台灣桃園機場起飛 ➔ 抵達大阪關西國際機場 (KIX)，辦理入境與提領行李。</div>
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-cedar">11:55 - 12:15</span> 前往 JR 關西機場站綠色售票機領取黑潮號指定席車票（<strong>務必攜帶原付款信用卡與護照</strong>），並於車站超商買好火車午餐。</div>
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-moss">12:32 - 12:43</span> 搭乘「JR 關空快速 (Kanku Rapid)」前往日根野站（僅 2 站，車程 11 分鐘）。</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=日根野駅" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">日根野站</a>
+                        </div>
+                        <div class="bg-[#eef3ef] p-3 rounded-xl border border-cedar/25 font-bold text-cedar flex flex-wrap justify-between items-center gap-2">
+                            <span><i class="fa-solid fa-train mr-1 text-vermilion"></i> 12:57 發車｜日根野站轉乘「JR 特急黑潮號 (Kuroshio)」往紀伊勝浦</span>
+                            <span class="text-xs font-normal text-mist">車上享用午餐・沿海岸南下</span>
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-moss">傍晚抵達</span> 抵達紀伊勝浦站，步行入住 <strong class="text-cedar">Oyado Hana</strong>，晚餐可享用勝浦鮪魚料理。</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Oyado+Hana+紀伊勝浦" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] transition flex items-center gap-1 shrink-0">
                                 <i class="fa-solid fa-map-location-dot"></i> Oyado Hana
                             </a>
-                        </li>
-                    </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fdf6e7] border border-bronze/35 p-3 rounded-xl text-ink text-xs leading-relaxed">
+                        <i class="fa-solid fa-circle-info text-bronze mr-1"></i> <strong>改點與搶票提醒：</strong> 依現行時刻暫排・<strong>待 2026 年 12 月 JR 西日本 2027 春季改點公布後核對</strong>；指定席於 <strong>2027 年 2 月 25 日日本時間 10:00（台灣 09:00）</strong> 開放搶劃，領票需帶原付款信用卡與護照。若班機延誤超過 12:00 才出關，可於售票機改劃下一班 <strong>13:57</strong> 日根野發車的黑潮號（對應 13:32 關空快速）。
+                    </div>
                 </div>
             </div>
 
             <!-- DAY 2 -->
-            <div id="day2" class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden shadow-xl">
-                <div class="bg-emerald-900/60 p-4 sm:p-5 border-b border-emerald-700/50 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+            <div id="day2" class="bg-ivory rounded-2xl border border-[#dcd5c5] overflow-hidden shadow-sm">
+                <div class="bg-[#e4ece7] p-4 sm:p-5 border-b border-[#dcd5c5] flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950 px-2.5 py-1 rounded-md border border-emerald-700/50">Day 2 | 3/26 (五)</span>
-                        <h3 class="text-xl font-bold text-white mt-1">大門坂 ➔ 那智大社 ➔ 飛龍神社 ➔ 速玉大社 ➔ 湯之峰溫泉</h3>
+                        <span class="text-xs font-bold tracking-wider text-moss bg-ivory px-2.5 py-1 rounded-md border border-[#c7d4cc]">Day 2 | 3/26 (五)</span>
+                        <h3 class="font-serif text-xl font-bold text-cedar mt-1.5">大門坂 ➔ 那智大社 ➔ 速玉大社 ➔ 勝浦取件轉新宮鎖櫃 ➔ 湯之峰</h3>
                     </div>
-                    <!-- Status Selector for D2 -->
-                    <div class="flex items-center gap-3 text-xs">
-                        <span class="text-slate-400">今日進度：</span>
-                        <select id="status-d2" onchange="updateDayStatus('d2', this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-slate-200 focus:outline-none focus:border-emerald-500 font-semibold">
-                            <option value="pending">⏳ 未開始</option>
-                            <option value="in_progress">🏃 進行中</option>
-                            <option value="completed">✅ 已完成</option>
-                        </select>
+                    <div class="text-xs text-mist font-medium">
+                        <i class="fa-solid fa-bed text-moss"></i> 宿：湯之峰溫泉 J-Hoppers
                     </div>
                 </div>
-                <div class="p-5 space-y-4 text-sm text-slate-300">
-                    <div class="space-y-3 border-l-2 border-emerald-500/50 pl-4 text-xs sm:text-sm">
-                        <div class="flex justify-between items-center">
-                            <div><span class="font-bold text-emerald-400">早上</span> 從 Oyado Hana 出發，前往勝浦站搭乘巴士</div>
-                            <a href="https://www.kumanogobo-nankai-bus.com/routebus/" target="_blank" class="text-xs bg-slate-700 hover:bg-emerald-600 text-slate-200 px-2 py-0.5 rounded shrink-0">南海巴士官網時刻</a>
+                <div class="p-5 space-y-4 text-sm text-ink">
+                    <div class="space-y-3 border-l-2 border-moss/50 pl-4 text-xs sm:text-sm">
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-moss">08:00 - 08:45</span> 早上於 Oyado Hana 寄放大型行李（或寄放於紀伊勝浦站置物櫃），輕裝準備搭巴士。</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=紀伊勝浦車站" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">勝浦站</a>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <div><span class="font-bold text-emerald-400">巴士行程</span> 勝浦站搭巴士至「大門坂」下車 ➔ 體驗大門坂古道徒步</div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=熊野古道+大門坂" target="_blank" class="text-xs bg-slate-700 hover:bg-emerald-600 text-slate-200 px-2 py-0.5 rounded shrink-0">大門坂地圖</a>
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-moss">09:05 - 09:25</span> 勝浦站搭巴士至「大門坂」下車 ➔ 踏上苔蘚古石階與百年杉木林。</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=熊野古道+大門坂" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">大門坂</a>
                         </div>
-                        <div class="bg-emerald-950/60 p-2.5 rounded-lg border border-emerald-700/50 text-emerald-300 font-semibold my-1 flex justify-between items-center">
-                            <span>10:00 熊野那智大社（蓋章參拜）➔ 10:40 往飛龍神社 ➔ 11:00 飛龍神社（蓋章）</span>
-                            <div class="flex gap-1">
-                                <a href="https://www.google.com/maps/search/?api=1&query=熊野那智大社" target="_blank" class="text-xs bg-emerald-700 hover:bg-emerald-600 text-white px-2 py-0.5 rounded">那智大社</a>
-                                <a href="https://www.google.com/maps/search/?api=1&query=飛龍神社+那智瀑布" target="_blank" class="text-xs bg-emerald-700 hover:bg-emerald-600 text-white px-2 py-0.5 rounded">飛龍神社</a>
+                        <div class="bg-[#eef3ef] p-2.5 rounded-lg border border-moss/25 text-cedar font-semibold my-1 flex flex-wrap justify-between items-center gap-2">
+                            <span>10:00 熊野那智大社（押印參拜）➔ 10:40 往飛龍神社 ➔ 11:00 飛龍神社（押印）</span>
+                            <div class="flex gap-1.5">
+                                <a href="https://www.google.com/maps/search/?api=1&query=熊野那智大社" target="_blank" class="text-xs bg-cedar hover:bg-moss text-ivory px-2.5 py-1 rounded transition">那智大社</a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=飛龍神社+那智瀑布" target="_blank" class="text-xs bg-cedar hover:bg-moss text-ivory px-2.5 py-1 rounded transition">飛龍神社</a>
                             </div>
                         </div>
-                        <div class="flex justify-between items-center bg-slate-900/60 p-2.5 rounded-lg border border-slate-700/60">
+                        <div class="flex justify-between items-center bg-washi p-2.5 rounded-lg border border-[#e3ddd0] gap-2">
                             <span>11:30 午餐：那智山 美山亭</span>
-                            <a href="https://maps.app.goo.gl/CgcGyZhEcpfDUrvr8" target="_blank" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-1 rounded flex items-center gap-1">
+                            <a href="https://maps.app.goo.gl/CgcGyZhEcpfDUrvr8" target="_blank" class="text-xs bg-moss hover:bg-cedar text-ivory px-2.5 py-1 rounded flex items-center gap-1 shrink-0 transition">
                                 <i class="fa-solid fa-map-location-dot"></i> 地圖
                             </a>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <div><span class="font-bold text-sky-400">13:26 - 14:03</span> 搭巴士至熊野速玉大社參拜蓋章</div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=熊野速玉大社" target="_blank" class="text-xs bg-slate-700 hover:bg-emerald-600 text-slate-200 px-2 py-0.5 rounded shrink-0">速玉大社</a>
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-cedar">13:26 - 14:03</span> 搭巴士至熊野速玉大社參拜押印。</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=熊野速玉大社" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">速玉大社</a>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <div><span class="font-bold text-purple-400">15:00 - 15:53</span> 至新宮站將大行李鎖入置物櫃，攜輕裝過夜包</div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=JR+新宮車站" target="_blank" class="text-xs bg-slate-700 hover:bg-emerald-600 text-slate-200 px-2 py-0.5 rounded shrink-0">新宮站</a>
+                        <div class="bg-washi p-2.5 rounded-lg border border-[#e3ddd0]">
+                            <div class="font-bold text-bronze flex items-center justify-between gap-2">
+                                <span><i class="fa-solid fa-bread-slice mr-1"></i> 必買麵包：Megane (巧巴達三明治麵包軟Q)</span>
+                                <a href="https://maps.app.goo.gl/W1g6XTQyjPt2v5g88" target="_blank" class="text-xs bg-bronze hover:bg-cedar text-ivory px-2.5 py-1 rounded shrink-0 transition">地圖</a>
+                            </div>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <div><span class="font-bold text-sky-400">15:53 - 17:01</span> 新宮站搭 53號巴士 ➔ 抵達湯之峰溫泉入住 J-Hoppers</div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=湯之峰溫泉" target="_blank" class="text-xs bg-slate-700 hover:bg-emerald-600 text-slate-200 px-2 py-0.5 rounded shrink-0">湯之峰溫泉</a>
+                        <div class="bg-[#f4f1ea] p-3 rounded-xl border border-[#d7cfc0] text-xs text-ink space-y-1">
+                            <div class="font-bold text-cedar flex items-center justify-between gap-2">
+                                <span><i class="fa-solid fa-suitcase-rolling mr-1 text-bronze"></i> 14:15 - 15:40 行李接駁動線：勝浦取件 ➔ 新宮站鎖置物櫃</span>
+                                <a href="https://www.google.com/maps/search/?api=1&query=JR+新宮車站" target="_blank" class="text-xs bg-cedar hover:bg-moss text-ivory px-2.5 py-1 rounded shrink-0 transition">新宮站</a>
+                            </div>
+                            <p class="leading-relaxed text-mist">
+                                從勝浦取回早上寄放的大行李後，前往新宮站存入大型置物櫃（方便隔日取件搭黑潮 30 號），僅攜帶湯之峰過夜包。<em>（提醒：請先確認當日 JR/巴士班次與新宮站大型置物櫃空位）</em>
+                            </p>
                         </div>
-
-                        <!-- Dinner Warning Box -->
-                        <div class="bg-rose-950/60 p-3 rounded-xl border border-rose-500/60 text-xs font-bold text-rose-200 flex flex-wrap justify-between items-center gap-2">
-                            <span class="flex items-center gap-1.5">
-                                <i class="fa-solid fa-utensils text-rose-400"></i>
-                                17:20 晚餐：湯垢離 You Got It Bar
-                                <span class="bg-rose-900/80 text-rose-200 text-[10px] px-2 py-0.5 rounded border border-rose-500/50 font-bold">⚠️ 尚未預約・請儘速線上預約</span>
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-cedar">15:53 - 17:01</span> 新宮站搭 53號巴士 ➔ 抵達「湯之峰溫泉」入住 J-Hoppers。</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=湯之峰溫泉" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">湯之峰溫泉</a>
+                        </div>
+                        <div class="bg-[#eef3ef] p-3 rounded-xl border border-moss/25 text-xs text-cedar flex flex-wrap justify-between items-center gap-2">
+                            <span class="flex items-center gap-1.5 font-bold">
+                                <i class="fa-solid fa-utensils text-moss"></i>
+                                17:20 晚餐：湯垢離 You Got It Bar（免預約，現場直接用餐）
                             </span>
-                            <a href="https://you-got-it-bar.com/index.php" target="_blank" class="text-xs bg-rose-700 hover:bg-rose-600 text-white px-2.5 py-1 rounded transition flex items-center gap-1">
-                                前往預約官網 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            <a href="https://you-got-it-bar.com/index.php" target="_blank" class="text-xs bg-ivory hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] transition flex items-center gap-1">
+                                店家資訊 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
                         </div>
                     </div>
@@ -302,110 +439,179 @@
             </div>
 
             <!-- DAY 3 -->
-            <div id="day3" class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden shadow-xl">
-                <div class="bg-emerald-900/60 p-4 sm:p-5 border-b border-emerald-700/50 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+            <div id="day3" class="bg-ivory rounded-2xl border-2 border-vermilion/40 overflow-hidden shadow-md">
+                <div class="bg-gradient-to-r from-cedar to-moss p-4 sm:p-5 text-ivory flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950 px-2.5 py-1 rounded-md border border-emerald-700/50">Day 3 | 3/27 (六)</span>
-                        <h3 class="text-xl font-bold text-white mt-1">熊野古道輕健行與太鼓之響 ➔ 和歌山</h3>
+                        <span class="text-xs font-bold tracking-wider text-amber-200 bg-black/25 px-2.5 py-1 rounded-md border border-amber-300/30">Day 3 | 3/27 (六)・本宮擊鼓核心日</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1.5">發心門王子輕健行 ➔ 本宮大社擊鼓 ➔ 15:04 黑潮30號往和歌山</h3>
                     </div>
-                    <!-- Status Selector for D3 -->
-                    <div class="flex items-center gap-3 text-xs">
-                        <span class="text-slate-400">今日進度：</span>
-                        <select id="status-d3" onchange="updateDayStatus('d3', this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-slate-200 focus:outline-none focus:border-emerald-500 font-semibold">
-                            <option value="pending">⏳ 未開始</option>
-                            <option value="in_progress">🏃 進行中</option>
-                            <option value="completed">✅ 已完成</option>
-                        </select>
+                    <div class="text-xs text-amber-100 font-medium">
+                        <i class="fa-solid fa-bed text-amber-300"></i> 宿：和歌山東橫 Inn
                     </div>
                 </div>
-                <div class="p-5 space-y-4 text-sm text-slate-300">
-                    <div class="space-y-3 border-l-2 border-emerald-500/50 pl-4 text-xs sm:text-sm">
-                        <div class="flex justify-between">
-                            <span class="font-bold text-emerald-400">05:30 - 07:20</span>
-                            <span>湯之峰晨湯溫泉 ➔ 06:00 早餐與退房 ➔ 07:20 附近漫步</span>
+                <div class="p-5 space-y-4 text-sm text-ink">
+                    <div class="space-y-3 border-l-2 border-vermilion/50 pl-4 text-xs sm:text-sm">
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-cedar">05:30 - 07:30</span> 湯之峰晨湯溫泉 ➔ 早餐與退房整理，準備前往公車站。</div>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <div><span class="font-bold text-emerald-400">07:54 - 08:37</span> 搭 81號巴士 (Yunomine Onsen ➔ 發心門王子)</div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=發心門王子" target="_blank" class="text-xs bg-slate-700 hover:bg-emerald-600 text-slate-200 px-2 py-0.5 rounded shrink-0">發心門王子</a>
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-cedar">07:54 - 08:37</span> 搭 81號巴士 (Yunomine Onsen ➔ 發心門王子)。</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=發心門王子" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">發心門王子</a>
                         </div>
-                        <div class="bg-emerald-950/80 p-3 rounded-lg border border-emerald-700/50 text-xs font-bold text-emerald-300 my-2 space-y-1">
-                            <div>08:37 - 11:20 熊野古道輕健行 (發心門王子 ➔ 熊野本宮大社，約 7 km)</div>
-                            <p class="text-slate-300 font-normal">下坡為主的經典舒適精華路段，享受杉木林與村落古道風光。</p>
+                        <div class="bg-[#eef3ef] p-3 rounded-lg border border-cedar/25 text-xs font-bold text-cedar my-2 space-y-1">
+                            <div>08:37 - 11:10 熊野古道輕健行 (發心門王子 ➔ 熊野本宮大社，約 7 km)</div>
+                            <p class="text-mist font-normal">緩下坡為主的經典古道段，穿行杉木林與山村聚落，迎向本宮神域。</p>
                         </div>
 
                         <!-- Certificate & Taiko Special Highlight -->
-                        <div class="bg-gradient-to-r from-emerald-900/80 to-amber-900/80 p-4 rounded-xl border border-emerald-500/50 space-y-2 text-xs">
-                            <div class="font-bold text-white text-sm flex items-center justify-between">
+                        <div class="bg-gradient-to-br from-[#fdf3f0] via-ivory to-[#fdf7ea] p-4 rounded-xl border border-vermilion/40 space-y-2.5 text-xs shadow-sm">
+                            <div class="font-serif font-bold text-vermilion text-sm sm:text-base flex flex-wrap items-center justify-between gap-2">
                                 <span class="flex items-center gap-2">
-                                    <i class="fa-solid fa-award text-amber-400"></i>
-                                    11:20 抵達熊野本宮大社：申辦雙朝聖證書 & 黎明殿擊鼓
+                                    <i class="fa-solid fa-drum text-vermilion"></i>
+                                    11:10 - 12:30 熊野本宮大社：申辦雙朝聖證書 &amp; 黎明殿祈福擊鼓
                                 </span>
-                                <a href="https://www.google.com/maps/search/?api=1&query=熊野本宮大社" target="_blank" class="text-xs bg-amber-600 hover:bg-amber-500 text-white px-2 py-0.5 rounded">本宮大社地圖</a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=熊野本宮大社" target="_blank" class="text-xs bg-vermilion hover:bg-cedar text-ivory px-2.5 py-1 rounded transition font-sans">本宮大社地圖</a>
                             </div>
-                            <p class="text-slate-200 leading-relaxed">
-                                1. 前往【世界遺產熊野本宮館】出示「西班牙證書 + 集章本」審核，領取<strong>雙朝聖證書與紀念胸章</strong>。<br>
-                                2. 前往【熊野本宮大社 社務所】出示證書領取專屬禮品。<br>
-                                3. 由專人引導至【拜殿 (黎明殿) 西側】進行<strong>祈福擊太鼓儀式</strong>。<br>
-                                4. 順遊【大齋原】巨大鳥居。
+                            <p class="text-ink leading-relaxed">
+                                1. 至【世界遺產熊野本宮館】出示「西班牙證書 + 押印帳」審核，領取<strong class="text-cedar">雙朝聖證書與紀念徽章</strong>。<br>
+                                2. 至【熊野本宮大社 社務所】出示證書領取專屬禮品，並於【拜殿（黎明殿）外西側簷下】進行<strong class="text-vermilion">祈福擊太鼓儀式</strong>。<br>
+                                3. 順遊【大齋原】巨大鳥居，隨後前往公車站搭車往新宮站（或 3 人分攤計程車趕車）。
                             </p>
                         </div>
 
-                        <div class="flex justify-between">
-                            <span class="font-bold text-sky-400">13:25 - 14:25</span>
-                            <span>本宮大社前搭 52號巴士 ➔ 14:25 抵達新宮車站（至置物櫃取大行李）</span>
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-bronze">13:25 - 14:25</span> 本宮大社前搭乘巴士前往新宮車站（抵達新宮站後至置物櫃取大行李，並買火車晚餐）。</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=JR+新宮車站" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">新宮站</a>
                         </div>
-                        <div class="bg-sky-950/60 p-3 rounded-xl border border-sky-700/50 font-bold text-sky-300 flex justify-between items-center">
-                            <span><i class="fa-solid fa-train"></i> 15:04 - 18:35</span>
-                            <span>搭乘 JR 特急黑潮號 30號 (新宮 ➔ 和歌山)，車上享用晚餐</span>
+                        <div class="bg-[#eef3ef] p-3 rounded-xl border border-cedar/25 font-bold text-cedar flex flex-wrap justify-between items-center gap-2">
+                            <span><i class="fa-solid fa-train mr-1 text-vermilion"></i> 15:04 - 18:35｜搭乘「JR 特急くろしお 30号 (黑潮號 30 號)」(新宮 ➔ 和歌山)</span>
+                            <span class="text-xs font-normal text-mist">車上享用晚餐・休息</span>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <div><span class="font-bold text-slate-300">18:35 後</span> 抵達和歌山，入住東橫 Inn，享用和歌山拉麵夜宵。</div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=和歌山車站" target="_blank" class="text-xs bg-slate-700 hover:bg-emerald-600 text-slate-200 px-2 py-0.5 rounded shrink-0">和歌山站</a>
+                        <div class="flex justify-between items-center gap-2">
+                            <div><span class="font-bold text-cedar">18:35 後</span> 抵達和歌山站，辦理東橫 Inn 入住，可悠閒享用和歌山拉麵夜宵。</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=和歌山車站" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">和歌山站</a>
                         </div>
+                    </div>
+
+                    <div class="bg-[#fdf6e7] border border-bronze/35 p-3 rounded-xl text-ink text-xs leading-relaxed">
+                        <i class="fa-solid fa-circle-info text-bronze mr-1"></i> <strong>改點與搶票提醒：</strong> 15:04（くろしお 30 号）為依現行時刻暫排・<strong>待 2026 年 12 月 JR 西日本 2027 春季改點公布後核對</strong>；指定席於 <strong>2027 年 2 月 27 日日本時間 10:00（台灣 09:00）</strong> 開放搶劃，至車站售票機領票時<strong>務必攜帶原付款實體信用卡與護照</strong>。
                     </div>
                 </div>
             </div>
 
             <!-- DAY 4 -->
-            <div id="day4" class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden shadow-xl">
-                <div class="bg-emerald-900/60 p-4 sm:p-5 border-b border-emerald-700/50 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+            <div id="day4" class="bg-ivory rounded-2xl border border-[#dcd5c5] overflow-hidden shadow-sm">
+                <div class="bg-[#e8e0cf] p-4 sm:p-5 border-b border-[#dcd5c5] flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950 px-2.5 py-1 rounded-md border border-emerald-700/50">Day 4 | 3/28 (日)</span>
-                        <h3 class="text-xl font-bold text-white mt-1">和歌山城 ➔ 關西國際機場 ➔ 溫暖的家</h3>
+                        <span class="text-xs font-bold tracking-wider text-cedar bg-ivory px-2.5 py-1 rounded-md border border-[#cfc7b6]">Day 4 | 3/28 (日)</span>
+                        <h3 class="font-serif text-xl font-bold text-cedar mt-1.5">和歌山城 ➔ 關西國際機場 ➔ 台灣</h3>
                     </div>
-                    <!-- Status Selector for D4 -->
-                    <div class="flex items-center gap-3 text-xs">
-                        <span class="text-slate-400">今日進度：</span>
-                        <select id="status-d4" onchange="updateDayStatus('d4', this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-slate-200 focus:outline-none focus:border-emerald-500 font-semibold">
-                            <option value="pending">⏳ 未開始</option>
-                            <option value="in_progress">🏃 進行中</option>
-                            <option value="completed">✅ 已完成</option>
-                        </select>
+                    <div class="text-xs text-mist font-medium">
+                        <i class="fa-solid fa-plane-departure text-vermilion"></i> 返程
                     </div>
                 </div>
-                <div class="p-5 text-sm text-slate-300 space-y-3">
-                    <div class="flex justify-between items-center">
+                <div class="p-5 text-sm text-ink space-y-3">
+                    <div class="flex justify-between items-center gap-2">
                         <p>• 晨間飯店退房，前往參觀【和歌山城】天守閣與庭園。</p>
-                        <a href="https://www.google.com/maps/search/?api=1&query=和歌山城" target="_blank" class="text-xs bg-slate-700 hover:bg-emerald-600 text-slate-200 px-2 py-0.5 rounded shrink-0">和歌山城</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=和歌山城" target="_blank" class="text-xs bg-washi hover:bg-cedar hover:text-ivory text-cedar px-2.5 py-1 rounded border border-[#cfc7b6] shrink-0 transition">和歌山城</a>
                     </div>
-                    <p>• 搭乘電車前往關西國際機場，辦理登機與免稅店採買，順利搭機返台，結束完美的雙朝聖擊鼓之旅！</p>
+                    <p>• 搭乘電車前往關西國際機場，辦理登機手續，搭機返台，圓滿完成雙朝聖證書與本宮擊鼓之旅！</p>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 4: EXPENSE TRACKER / SPLIT BILL -->
-        <section id="expense" class="py-12 px-4 max-w-5xl mx-auto space-y-8">
-            <div class="border-l-4 border-emerald-500 pl-4">
-                <h2 class="text-2xl font-bold text-white">每日分帳與記帳系統 (Expense Tracker)</h2>
-                <p class="text-xs text-slate-400 mt-1">輸入每筆消費金額與付款人，自動計算各日總額與每人平均分帳金額（資料自動保存在瀏覽器）</p>
+        <!-- SECTION 5: DAILY PILGRIM CHECK-IN & PHOTO LOG -->
+        <section id="checkin" class="py-12 px-4 max-w-5xl mx-auto space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-l-4 border-vermilion pl-4">
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-cedar">每日朝聖補打卡與照片日誌 (Pilgrim Check-In &amp; Photos)</h2>
+                    <p class="text-xs text-mist mt-1">支援現場打卡或事後補登日期時間、上傳相簿照片並自動壓縮儲存在瀏覽器中</p>
+                </div>
+                <button type="button" onclick="exportCheckinsJson()" class="text-xs bg-ivory hover:bg-cedar hover:text-ivory text-cedar border border-[#cfc7b6] px-3 py-1.5 rounded-lg transition self-start sm:self-auto flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-download text-bronze"></i> 匯出打卡相簿備份
+                </button>
             </div>
 
-            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-6">
-                <!-- Add New Expense Form -->
-                <form id="expense-form" onsubmit="addExpense(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <div class="bg-ivory p-6 rounded-2xl border border-[#dcd5c5] shadow-sm space-y-6">
+                <!-- Check-in & Photo Upload Form -->
+                <form id="checkin-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" onsubmit="addCheckin(event)">
                     <div>
-                        <label class="block text-slate-400 mb-1">日期</label>
-                        <select id="exp-day" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <label class="block text-mist mb-1 font-medium">行程日別</label>
+                        <select id="ci-day" onchange="updateCheckinSpots()" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
+                            <option value="D1">D1 (3/25) 紀伊勝浦</option>
+                            <option value="D2">D2 (3/26) 那智・速玉・湯之峰</option>
+                            <option value="D3" selected>D3 (3/27) 發心門・本宮擊鼓</option>
+                            <option value="D4">D4 (3/28) 和歌山城・返程</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-mist mb-1 font-medium">打卡地點 / 景點</label>
+                        <input type="text" id="ci-spot" list="ci-spot-options" placeholder="例：熊野本宮大社 黎明殿擊鼓" required class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
+                        <datalist id="ci-spot-options">
+                            <option value="關西機場 ➔ 黑潮號列車">
+                            <option value="紀伊勝浦 Oyado Hana">
+                            <option value="熊野古道 大門坂">
+                            <option value="熊野那智大社 & 那智瀑布">
+                            <option value="熊野速玉大社">
+                            <option value="湯之峰溫泉 J-Hoppers">
+                            <option value="發心門王子 起點">
+                            <option value="熊野本宮館 雙朝聖證書領證">
+                            <option value="熊野本宮大社 黎明殿祈福擊鼓">
+                            <option value="大齋原 巨大鳥居">
+                            <option value="和歌山城">
+                        </datalist>
+                    </div>
+                    <div>
+                        <label class="block text-mist mb-1 font-medium">打卡／補打卡時間</label>
+                        <input type="datetime-local" id="ci-time" value="2027-03-27T11:45" required class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
+                    </div>
+                    <div>
+                        <label class="block text-mist mb-1 font-medium">上傳照片 (選填・自動壓縮)</label>
+                        <input type="file" id="ci-photo" accept="image/*" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2 text-ink file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-cedar file:text-ivory hover:file:bg-moss">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label class="block text-mist mb-1 font-medium">朝聖心情與現場紀錄</label>
+                        <input type="text" id="ci-note" placeholder="例：順利拿到雙朝聖證書！在黎明殿敲響太鼓那一刻超感動！" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" id="ci-submit-btn" class="w-full bg-vermilion hover:bg-cedar text-ivory font-bold py-2.5 px-4 rounded-lg transition flex items-center justify-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-stamp"></i> 立即打卡 / 補登紀錄
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Day Filter Tabs -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#e3ddd0]">
+                    <div class="flex flex-wrap gap-1.5 text-xs">
+                        <button type="button" onclick="setCheckinFilter('ALL')" id="ci-filter-ALL" class="px-3 py-1 rounded-full bg-cedar text-ivory font-semibold">全部紀錄</button>
+                        <button type="button" onclick="setCheckinFilter('D1')" id="ci-filter-D1" class="px-3 py-1 rounded-full bg-washi text-cedar border border-[#cfc7b6]">D1</button>
+                        <button type="button" onclick="setCheckinFilter('D2')" id="ci-filter-D2" class="px-3 py-1 rounded-full bg-washi text-cedar border border-[#cfc7b6]">D2</button>
+                        <button type="button" onclick="setCheckinFilter('D3')" id="ci-filter-D3" class="px-3 py-1 rounded-full bg-washi text-cedar border border-[#cfc7b6]">D3</button>
+                        <button type="button" onclick="setCheckinFilter('D4')" id="ci-filter-D4" class="px-3 py-1 rounded-full bg-washi text-cedar border border-[#cfc7b6]">D4</button>
+                    </div>
+                    <span id="checkin-count-label" class="text-xs text-mist">共 0 筆打卡紀錄</span>
+                </div>
+
+                <!-- Check-in Cards Feed -->
+                <div id="checkin-feed" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: EXPENSE TRACKER -->
+        <section id="expense" class="py-12 px-4 max-w-5xl mx-auto space-y-8">
+            <div class="border-l-4 border-moss pl-4">
+                <h2 class="font-serif text-2xl font-bold text-cedar">每日分帳與記帳系統 (Expense Tracker)</h2>
+                <p class="text-xs text-mist mt-1">輸入每筆消費金額與付款人，自動計算總額與平均分帳金額</p>
+            </div>
+
+            <div class="bg-ivory p-6 rounded-2xl border border-[#dcd5c5] shadow-sm space-y-6">
+                <!-- Add New Expense Form -->
+                <form id="expense-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs" onsubmit="addExpense(event)">
+                    <div>
+                        <label class="block text-mist mb-1 font-medium">日期</label>
+                        <select id="exp-day" class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
                             <option value="D1">D1 (3/25)</option>
                             <option value="D2">D2 (3/26)</option>
                             <option value="D3">D3 (3/27)</option>
@@ -413,19 +619,19 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-slate-400 mb-1">消費項目</label>
-                        <input type="text" id="exp-item" placeholder="例：午餐美山亭" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <label class="block text-mist mb-1 font-medium">消費項目</label>
+                        <input type="text" id="exp-item" placeholder="例：本宮➔新宮計程車" required class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
                     </div>
                     <div>
-                        <label class="block text-slate-400 mb-1">金額 (JPY ¥)</label>
-                        <input type="number" id="exp-amount" placeholder="3000" min="0" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <label class="block text-mist mb-1 font-medium">金額 (JPY ¥)</label>
+                        <input type="number" id="exp-amount" placeholder="12000" min="0" required class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
                     </div>
                     <div>
-                        <label class="block text-slate-400 mb-1">先墊付款人</label>
-                        <input type="text" id="exp-payer" placeholder="例：小明" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <label class="block text-mist mb-1 font-medium">先墊付款人</label>
+                        <input type="text" id="exp-payer" placeholder="例：小明" required class="w-full bg-washi border border-[#cfc7b6] rounded-lg p-2.5 text-ink focus:outline-none focus:border-cedar">
                     </div>
                     <div class="flex items-end">
-                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-lg transition flex items-center justify-center gap-1">
+                        <button type="submit" class="w-full bg-cedar hover:bg-moss text-ivory font-bold py-2.5 px-4 rounded-lg transition flex items-center justify-center gap-1 shadow-sm">
                             <i class="fa-solid fa-plus"></i> 新增記帳
                         </button>
                     </div>
@@ -435,7 +641,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-xs text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-900 text-slate-300 border-b border-slate-700">
+                            <tr class="bg-washi text-cedar border-b border-[#dcd5c5]">
                                 <th class="p-3">日期</th>
                                 <th class="p-3">項目</th>
                                 <th class="p-3">金額 (JPY)</th>
@@ -443,106 +649,74 @@
                                 <th class="p-3 text-center">操作</th>
                             </tr>
                         </thead>
-                        <tbody id="expense-list-body" class="divide-y divide-slate-700/50 text-slate-300">
+                        <tbody id="expense-list-body" class="divide-y divide-[#ebe5d8] text-ink">
                             <!-- JS Dynamic Ingestion -->
                         </tbody>
                     </table>
                 </div>
 
                 <!-- Expense Summary Cards -->
-                <div class="grid sm:grid-cols-3 gap-4 pt-4 border-t border-slate-700/60">
-                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
-                        <div class="text-xs text-slate-400">總累積開銷</div>
-                        <div id="total-expense-val" class="text-xl font-bold text-emerald-400 mt-1">¥0</div>
+                <div class="grid sm:grid-cols-3 gap-4 pt-4 border-t border-[#e3ddd0]">
+                    <div class="bg-washi p-4 rounded-xl border border-[#dcd5c5]">
+                        <div class="text-xs text-mist">總累積開銷</div>
+                        <div id="total-expense-val" class="text-xl font-bold text-cedar mt-1">¥0</div>
                     </div>
-                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
-                        <div class="text-xs text-slate-400">分帳人數</div>
+                    <div class="bg-washi p-4 rounded-xl border border-[#dcd5c5]">
+                        <div class="text-xs text-mist">分帳人數計算</div>
                         <div class="flex items-center gap-2 mt-1">
-                            <input type="number" id="split-people-count" value="2" min="1" onchange="calculateExpenseSummary()" class="w-16 bg-slate-800 border border-slate-600 rounded px-2 py-0.5 text-slate-100 text-center font-bold">
-                            <span class="text-xs text-slate-400">人</span>
+                            <input type="number" id="split-people-count" value="3" min="1" onchange="renderExpenses()" class="w-16 bg-ivory border border-[#cfc7b6] rounded px-2 py-0.5 text-ink font-semibold">
+                            <span class="text-xs text-mist">人</span>
                         </div>
                     </div>
-                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
-                        <div class="text-xs text-slate-400">每人平均應付</div>
-                        <div id="per-person-val" class="text-xl font-bold text-sky-400 mt-1">¥0</div>
+                    <div class="bg-washi p-4 rounded-xl border border-[#dcd5c5]">
+                        <div class="text-xs text-mist">每人平均應付</div>
+                        <div id="per-person-val" class="text-xl font-bold text-vermilion mt-1">¥0</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- NEW SECTION: PHOTO GALLERY & MEMORIES -->
-        <section id="gallery" class="py-12 px-4 max-w-5xl mx-auto space-y-8">
-            <div class="border-l-4 border-emerald-500 pl-4">
-                <h2 class="text-2xl font-bold text-white">旅途照片與地標收藏夾 (Photo Gallery)</h2>
-                <p class="text-xs text-slate-400 mt-1">上傳與紀錄雙朝聖證書、朱印章及景點照片（資料自動儲存於瀏覽器）</p>
+        <!-- SECTION 7: DUAL PILGRIMAGE CHECKLIST -->
+        <section id="gear" class="py-12 px-4 max-w-5xl mx-auto space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-l-4 border-vermilion pl-4">
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-cedar">雙朝聖準備清單 (Dual Pilgrim Checklist)</h2>
+                    <p class="text-xs text-mist mt-1">勾選狀態會自動保存在瀏覽器中，出發前逐項確認證件、雨具與健行裝備</p>
+                </div>
+                <button type="button" onclick="resetGearChecklist()" class="text-xs bg-ivory hover:bg-washi text-cedar border border-[#cfc7b6] px-3 py-1.5 rounded-lg transition self-start sm:self-auto flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-rotate-left text-vermilion"></i> 重置清單
+                </button>
             </div>
 
-            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-6">
-                <!-- Add Photo Form -->
-                <form id="photo-form" onsubmit="addPhoto(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div>
-                        <label class="block text-slate-400 mb-1">地標 / 景點名稱</label>
-                        <input type="text" id="photo-title" placeholder="例：熊野本宮大社 雙朝聖證書" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-emerald-500">
+            <div class="bg-ivory p-6 rounded-2xl border border-[#dcd5c5] shadow-sm space-y-6">
+                <!-- Progress Bar -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-ink font-semibold">準備完成度</span>
+                        <span id="gear-progress-text" class="text-vermilion font-bold">0 / 0 項 (0%)</span>
                     </div>
-                    <div>
-                        <label class="block text-slate-400 mb-1">選擇照片檔案</label>
-                        <input type="file" id="photo-file" accept="image/*" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-emerald-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:bg-emerald-600 file:text-white hover:file:bg-emerald-500">
+                    <div class="w-full bg-washi h-2.5 rounded-full overflow-hidden border border-[#dcd5c5]">
+                        <div id="gear-progress-bar" class="bg-cedar h-full transition-all duration-300" style="width: 0%"></div>
                     </div>
-                    <div class="flex items-end">
-                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-lg transition flex items-center justify-center gap-1">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> 新增照片收藏
-                        </button>
-                    </div>
-                </form>
+                </div>
 
-                <!-- Photo Grid -->
-                <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- Photos rendered here -->
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 5: TRANSPORTATION & MAPS -->
-        <section id="transport" class="py-12 px-4 max-w-5xl mx-auto space-y-6">
-            <div class="border-l-4 border-emerald-500 pl-4">
-                <h2 class="text-2xl font-bold text-white">交通預排與官方查詢快捷 (Transport & Official Links)</h2>
-                <p class="text-xs text-slate-400 mt-1">一鍵直達官方時刻表與預約頁面</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-4 text-xs">
-                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
-                    <div class="font-bold text-amber-400 flex items-center gap-1.5"><i class="fa-solid fa-train"></i> JR 西日本 (e5489)</div>
-                    <p class="text-slate-300">特急黑潮號 (Kuroshio) 預約與劃位查詢。</p>
-                    <a href="https://www.jr-odekake.net/goyoyaku/e5489/" target="_blank" class="inline-block bg-slate-700 hover:bg-emerald-600 text-slate-200 px-3 py-1 rounded transition">JR 官方查詢/預約</a>
-                </div>
-                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
-                    <div class="font-bold text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-bus"></i> 熊野御坊南海巴士</div>
-                    <p class="text-slate-300">勝浦站➔大門坂 / 新宮站➔湯之峰溫泉 / 本宮大社。</p>
-                    <a href="https://www.kumanogobo-nankai-bus.com/routebus/" target="_blank" class="inline-block bg-slate-700 hover:bg-emerald-600 text-slate-200 px-3 py-1 rounded transition">南海巴士官方時刻表</a>
-                </div>
-                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
-                    <div class="font-bold text-sky-400 flex items-center gap-1.5"><i class="fa-solid fa-map"></i> 熊野古道官方地圖</div>
-                    <p class="text-slate-300">中邊路詳細健行路線、蓋章點與王子遺址地圖。</p>
-                    <a href="https://www.tb-kumano.jp/zh-tw/kumano-kodo/" target="_blank" class="inline-block bg-slate-700 hover:bg-emerald-600 text-slate-200 px-3 py-1 rounded transition">田邊市觀光協會下載</a>
+                <!-- Dynamic Checklist Categories Container -->
+                <div id="gear-checklist-container" class="grid md:grid-cols-3 gap-5">
+                    <!-- JS Dynamic Ingestion -->
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- Floating ChatGPT Translator Floating Action Button -->
-    <a href="https://chatgpt.com/?q=%E8%AB%8B%E6%90%B5%E4%BB%BB%E6%88%91%E7%9A%84%E6%97%A5%E6%9C%AC%E9%9A%A8%E8%A1%8C%E5%8F%A3%E8%AD%AF%E5%93%A1%EF%BC%8C%E5%B0%87%E6%88%91%E8%AA%AA%E7%9A%84%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AD%AF%E7%82%BA%E8%87%AA%E7%84%B6%E6%97%A5%E6%96%87%EF%BC%8C%E6%88%96%E5%B0%87%E6%97%A5%E6%96%87%E7%BF%BB%E8%AD%AF%E7%82%BA%E4%B8%AD%E6%96%87%E3%80%82" target="_blank" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 border-2 border-emerald-300 transition-all hover:scale-105">
-        <i class="fa-solid fa-language text-xl"></i>
-        <span class="text-xs sm:text-sm">ChatGPT 口譯</span>
-    </a>
-
     <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-        <p>© 2027 熊野古道雙朝聖擊鼓之旅. All Rights Reserved.</p>
+    <footer class="bg-cedar text-ivory/80 border-t border-moss py-6 text-center text-xs">
+        <p class="font-serif">熊野古道 2027 雙朝聖證書與本宮擊鼓祈福之旅 | 願山路平安・太鼓祈福圓滿</p>
     </footer>
 
-    <!-- JavaScript Application Logic -->
+    <!-- JavaScript logic -->
     <script>
-        // Toggle Mobile Menu
+        // Mobile Menu Toggle
         function toggleMenu() {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
@@ -553,67 +727,302 @@
             menu.classList.add('hidden');
         }
 
-        // --- 1. DAILY PROGRESS TRACKER ---
-        let dayStatuses = JSON.parse(localStorage.getItem('kumano_day_status')) || {
-            d1: 'pending',
-            d2: 'pending',
-            d3: 'pending',
-            d4: 'pending'
-        };
+        // ==========================================
+        // 1. TRANSIT QUERY SYSTEM
+        // ==========================================
+        function applyRoutePreset() {
+            const preset = document.getElementById('route-preset').value;
+            const fromInput = document.getElementById('transit-from');
+            const toInput = document.getElementById('transit-to');
+            const dateInput = document.getElementById('transit-date');
+            const timeInput = document.getElementById('transit-time');
 
-        function initDayStatuses() {
-            for (let day in dayStatuses) {
-                const elem = document.getElementById(`status-${day}`);
-                if (elem) elem.value = dayStatuses[day];
+            const presets = {
+                'kix-kiikatsuura': { from: '関西空港', to: '紀伊勝浦', date: '2027-03-25', time: '12:30' },
+                'hineno-kiikatsuura': { from: '日根野', to: '紀伊勝浦', date: '2027-03-25', time: '12:57' },
+                'kiikatsuura-shingu': { from: '紀伊勝浦', to: '新宮', date: '2027-03-26', time: '14:15' },
+                'shingu-wakayama': { from: '新宮', to: '和歌山', date: '2027-03-27', time: '15:04' },
+                'wakayama-kix': { from: '和歌山', to: '関西空港', date: '2027-03-28', time: '11:30' }
+            };
+
+            if (presets[preset]) {
+                fromInput.value = presets[preset].from;
+                toInput.value = presets[preset].to;
+                dateInput.value = presets[preset].date;
+                timeInput.value = presets[preset].time;
             }
-            calculateOverallProgress();
         }
 
-        function updateDayStatus(day, value) {
-            dayStatuses[day] = value;
-            localStorage.setItem('kumano_day_status', JSON.stringify(dayStatuses));
-            calculateOverallProgress();
+        function searchYahooTransit() {
+            const from = encodeURIComponent(document.getElementById('transit-from').value.trim() || '新宮');
+            const to = encodeURIComponent(document.getElementById('transit-to').value.trim() || '和歌山');
+            const dateVal = document.getElementById('transit-date').value || '2027-03-27';
+            const timeVal = document.getElementById('transit-time').value || '15:04';
+
+            const [y, m, d] = dateVal.split('-');
+            const [hh, mm] = timeVal.split(':');
+            const m1 = mm[0];
+            const m2 = mm[1];
+
+            const url = `https://transit.yahoo.co.jp/search/result?from=${from}&to=${to}&y=${y}&m=${m}&d=${d}&hh=${hh}&m1=${m1}&m2=${m2}&type=1&ticket=ic&expkind=1&ws=3&s=0`;
+            window.open(url, '_blank');
         }
 
-        function calculateOverallProgress() {
-            const days = ['d1', 'd2', 'd3', 'd4'];
-            let completedCount = 0;
-            days.forEach(d => {
-                if (dayStatuses[d] === 'completed') completedCount++;
-            });
-
-            const percentage = Math.round((completedCount / days.length) * 100);
-            document.getElementById('overall-progress-text').innerText = `${percentage}% (${completedCount}/${days.length} 天)`;
-            document.getElementById('overall-progress-bar').style.width = `${percentage}%`;
-        }
-
-        // --- 2. EXPENSE TRACKER ---
-        let expenses = JSON.parse(localStorage.getItem('kumano_expenses')) || [
-            { id: 1, day: 'D2', item: '美山亭午餐', amount: 3200, payer: '小明' }
+        // ==========================================
+        // 2. DAILY WEATHER SYSTEM (Open-Meteo API)
+        // ==========================================
+        const weatherLocations = [
+            { day: 'D1 (3/25)', place: '紀伊勝浦 (那智勝浦町)', lat: 33.6295, lon: 135.9412, note: '海港小鎮・傍晚入住' },
+            { day: 'D2 (3/26)', place: '那智山・湯之峰溫泉', lat: 33.8304, lon: 135.7746, note: '山區石階與谷地古湯' },
+            { day: 'D3 (3/27)', place: '熊野本宮大社・新宮', lat: 33.8407, lon: 135.7736, note: '發心門健行 & 本宮擊鼓' },
+            { day: 'D4 (3/28)', place: '和歌山市 (和歌山城)', lat: 34.2276, lon: 135.1714, note: '天守閣庭園・返程機場' }
         ];
 
-        function renderExpenses() {
-            const tbody = document.getElementById('expense-list-body');
-            tbody.innerHTML = '';
+        function decodeWeatherCode(code) {
+            if (code === 0) return { text: '晴朗無雲', icon: 'fa-sun text-amber-500' };
+            if (code <= 3) return { text: '晴時多雲', icon: 'fa-cloud-sun text-amber-500' };
+            if (code <= 48) return { text: '山區薄霧', icon: 'fa-smog text-mist' };
+            if (code <= 67) return { text: '小雨／陣雨', icon: 'fa-cloud-rain text-sky-600' };
+            if (code <= 77) return { text: '降雪／雨夾雪', icon: 'fa-snowflake text-sky-400' };
+            if (code <= 82) return { text: '間歇陣雨', icon: 'fa-cloud-showers-heavy text-sky-700' };
+            return { text: '雷陣雨注意', icon: 'fa-cloud-bolt text-vermilion' };
+        }
 
-            expenses.forEach((exp) => {
-                const tr = document.createElement('tr');
-                tr.className = 'border-b border-slate-700/50 hover:bg-slate-700/30';
-                tr.innerHTML = `
-                    <td class="p-3"><span class="bg-slate-700 text-emerald-400 font-bold px-2 py-0.5 rounded">${exp.day}</span></td>
-                    <td class="p-3">${exp.item}</td>
-                    <td class="p-3 font-semibold text-amber-400">¥${exp.amount.toLocaleString()}</td>
-                    <td class="p-3">${exp.payer}</td>
-                    <td class="p-3 text-center">
-                        <button onclick="deleteExpense(${exp.id})" class="text-rose-400 hover:text-rose-300 p-1">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
+        async function loadAllWeather() {
+            const grid = document.getElementById('weather-cards-grid');
+            if (!grid) return;
+
+            grid.innerHTML = weatherLocations.map(loc => `
+                <div class="bg-washi p-4 rounded-xl border border-[#dcd5c5] space-y-2 animate-pulse">
+                    <div class="text-xs font-bold text-cedar">${loc.day}｜${loc.place}</div>
+                    <div class="text-xs text-mist">正在同步當地氣象資料...</div>
+                </div>
+            `).join('');
+
+            const cardsHtml = await Promise.all(weatherLocations.map(async (loc) => {
+                try {
+                    const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=3`;
+                    const res = await fetch(apiUrl);
+                    const data = await res.json();
+
+                    const currentTemp = Math.round(data.current.temperature_2m);
+                    const info = decodeWeatherCode(data.current.weather_code);
+                    const maxT = Math.round(data.daily.temperature_2m_max[0]);
+                    const minT = Math.round(data.daily.temperature_2m_min[0]);
+                    const rainProb = data.daily.precipitation_probability_max[0] ?? 0;
+
+                    return `
+                        <div class="bg-washi p-4 rounded-xl border border-[#dcd5c5] space-y-2 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-xs font-bold text-cedar bg-ivory px-2 py-0.5 rounded border border-[#cfc7b6]">${loc.day}</span>
+                                    <i class="fa-solid ${info.icon} text-lg"></i>
+                                </div>
+                                <div class="font-bold text-sm text-ink mt-2">${loc.place}</div>
+                                <div class="text-[11px] text-mist">${loc.note}</div>
+                            </div>
+                            <div class="pt-2 border-t border-[#e3ddd0] flex items-end justify-between">
+                                <div>
+                                    <div class="text-xl font-black text-cedar">${currentTemp}°C <span class="text-xs font-medium text-mist">(${info.text})</span></div>
+                                    <div class="text-[11px] text-mist">高低溫 ${minT}° ~ ${maxT}°C</div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[11px] font-bold ${rainProb >= 50 ? 'text-vermilion' : 'text-moss'}">
+                                        <i class="fa-solid fa-droplet mr-0.5"></i>${rainProb}%
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } catch (err) {
+                    return `
+                        <div class="bg-washi p-4 rounded-xl border border-[#dcd5c5] space-y-1.5">
+                            <div class="text-xs font-bold text-cedar">${loc.day}｜${loc.place}</div>
+                            <div class="text-xs text-mist">暫時無法連線即時氣溫（離線狀態），請點擊下方 tenki.jp 連結查詢。</div>
+                        </div>
+                    `;
+                }
+            }));
+
+            grid.innerHTML = cardsHtml.join('');
+        }
+
+        // ==========================================
+        // 3. DAILY CHECK-IN & PHOTO UPLOAD SYSTEM
+        // ==========================================
+        const CHECKIN_STORAGE_KEY = 'kumano_2027_checkins_v1';
+        let currentCheckinFilter = 'ALL';
+
+        let checkins = JSON.parse(localStorage.getItem(CHECKIN_STORAGE_KEY)) || [
+            {
+                id: 1700000000001,
+                day: 'D3',
+                spot: '熊野本宮大社 黎明殿祈福擊鼓',
+                time: '2027-03-27T11:45',
+                note: '領取雙朝聖證書後，於黎明殿外西側敲響祈福太鼓（範例紀錄，可新增或刪除）。',
+                photo: ''
+            }
+        ];
+
+        function compressImageToDataUrl(file, maxWidth = 900, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxWidth / img.width);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function addCheckin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('ci-submit-btn');
+            const day = document.getElementById('ci-day').value;
+            const spot = document.getElementById('ci-spot').value.trim();
+            const time = document.getElementById('ci-time').value;
+            const note = document.getElementById('ci-note').value.trim();
+            const photoInput = document.getElementById('ci-photo');
+
+            if (!spot || !time) return;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 儲存中...';
+
+            let photoData = '';
+            if (photoInput.files && photoInput.files[0]) {
+                try {
+                    photoData = await compressImageToDataUrl(photoInput.files[0]);
+                } catch (err) {
+                    alert('照片處理失敗，將先儲存文字打卡紀錄。');
+                }
+            }
+
+            checkins.unshift({
+                id: Date.now(),
+                day,
+                spot,
+                time,
+                note,
+                photo: photoData
             });
 
-            calculateExpenseSummary();
+            try {
+                localStorage.setItem(CHECKIN_STORAGE_KEY, JSON.stringify(checkins));
+            } catch (storageErr) {
+                alert('瀏覽器儲存空間已滿，建議先匯出備份並刪除部分舊照片後再上傳！');
+                checkins.shift();
+            }
+
+            document.getElementById('ci-spot').value = '';
+            document.getElementById('ci-note').value = '';
+            photoInput.value = '';
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-stamp"></i> 立即打卡 / 補登紀錄';
+            renderCheckins();
+        }
+
+        function deleteCheckin(id) {
+            checkins = checkins.filter(item => item.id !== id);
+            localStorage.setItem(CHECKIN_STORAGE_KEY, JSON.stringify(checkins));
+            renderCheckins();
+        }
+
+        function setCheckinFilter(dayFilter) {
+            currentCheckinFilter = dayFilter;
+            ['ALL', 'D1', 'D2', 'D3', 'D4'].forEach(key => {
+                const btn = document.getElementById(`ci-filter-${key}`);
+                if (!btn) return;
+                if (key === dayFilter) {
+                    btn.className = 'px-3 py-1 rounded-full bg-cedar text-ivory font-semibold';
+                } else {
+                    btn.className = 'px-3 py-1 rounded-full bg-washi text-cedar border border-[#cfc7b6]';
+                }
+            });
+            renderCheckins();
+        }
+
+        function renderCheckins() {
+            const feed = document.getElementById('checkin-feed');
+            const countLabel = document.getElementById('checkin-count-label');
+            if (!feed) return;
+
+            const filtered = currentCheckinFilter === 'ALL'
+                ? checkins
+                : checkins.filter(item => item.day === currentCheckinFilter);
+
+            if (countLabel) countLabel.innerText = `顯示 ${filtered.length} / 共 ${checkins.length} 筆打卡紀錄`;
+
+            if (filtered.length === 0) {
+                feed.innerHTML = `
+                    <div class="sm:col-span-2 lg:col-span-3 text-center py-8 bg-washi/60 rounded-xl border border-dashed border-[#cfc7b6] text-xs text-mist">
+                        目前尚無此日別的打卡紀錄，隨時可點上方表單現場打卡或補上傳照片！
+                    </div>
+                `;
+                return;
+            }
+
+            feed.innerHTML = filtered.map(item => {
+                const formattedTime = item.time ? item.time.replace('T', ' ') : '';
+                return `
+                    <div class="bg-washi rounded-xl border border-[#dcd5c5] overflow-hidden flex flex-col justify-between shadow-sm">
+                        <div>
+                            ${item.photo
+                                ? `<img src="${item.photo}" alt="${item.spot}" class="w-full h-44 object-cover border-b border-[#dcd5c5]">`
+                                : `<div class="w-full h-24 bg-[#ebe4d5] border-b border-[#dcd5c5] flex items-center justify-center text-cedar/50 text-xs gap-1.5"><i class="fa-solid fa-torii-gate text-lg"></i><span>文字朝聖御朱印打卡</span></div>`
+                            }
+                            <div class="p-3.5 space-y-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold bg-cedar text-ivory px-2 py-0.5 rounded">${item.day}</span>
+                                    <span class="text-[11px] text-mist font-mono">${formattedTime}</span>
+                                </div>
+                                <h4 class="font-serif font-bold text-sm text-cedar">${item.spot}</h4>
+                                ${item.note ? `<p class="text-xs text-ink leading-relaxed">${item.note}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="px-3.5 py-2 bg-ivory/70 border-t border-[#e3ddd0] flex justify-end">
+                            <button type="button" onclick="deleteCheckin(${item.id})" class="text-[11px] text-vermilion hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-trash"></i> 刪除
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function exportCheckinsJson() {
+            const dataStr = JSON.stringify(checkins, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'kumano-2027-pilgrim-checkins.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ==========================================
+        // 4. EXPENSE TRACKER LOGIC
+        // ==========================================
+        let expenses = JSON.parse(localStorage.getItem('kumano_expenses')) || [
+            { id: 1, day: 'D1', item: 'Oyado Hana 住宿', amount: 12000, payer: '小明' }
+        ];
+
+        function saveAndRender() {
+            localStorage.setItem('kumano_expenses', JSON.stringify(expenses));
+            renderExpenses();
         }
 
         function addExpense(e) {
@@ -623,99 +1032,163 @@
             const amount = parseFloat(document.getElementById('exp-amount').value);
             const payer = document.getElementById('exp-payer').value;
 
-            const newExp = { id: Date.now(), day, item, amount, payer };
-            expenses.push(newExp);
-            localStorage.setItem('kumano_expenses', JSON.stringify(expenses));
-            renderExpenses();
-
-            document.getElementById('exp-item').value = '';
-            document.getElementById('exp-amount').value = '';
-            document.getElementById('exp-payer').value = '';
+            if (item && !isNaN(amount) && payer) {
+                expenses.push({
+                    id: Date.now(),
+                    day,
+                    item,
+                    amount,
+                    payer
+                });
+                document.getElementById('exp-item').value = '';
+                document.getElementById('exp-amount').value = '';
+                document.getElementById('exp-payer').value = '';
+                saveAndRender();
+            }
         }
 
         function deleteExpense(id) {
             expenses = expenses.filter(exp => exp.id !== id);
-            localStorage.setItem('kumano_expenses', JSON.stringify(expenses));
-            renderExpenses();
+            saveAndRender();
         }
 
-        function calculateExpenseSummary() {
-            const total = expenses.reduce((sum, exp) => sum + exp.amount, 0);
-            const peopleCount = parseInt(document.getElementById('split-people-count').value) || 1;
-            const perPerson = Math.round(total / peopleCount);
+        function renderExpenses() {
+            const tbody = document.getElementById('expense-list-body');
+            tbody.innerHTML = '';
 
-            document.getElementById('total-expense-val').innerText = `¥${total.toLocaleString()}`;
-            document.getElementById('per-person-val').innerText = `¥${perPerson.toLocaleString()}`;
-        }
+            let total = 0;
 
-        // --- 3. PHOTO GALLERY ---
-        let photos = JSON.parse(localStorage.getItem('kumano_photos')) || [];
-
-        function renderPhotos() {
-            const grid = document.getElementById('photo-grid');
-            grid.innerHTML = '';
-
-            if (photos.length === 0) {
-                grid.innerHTML = `<p class="text-xs text-slate-500 col-span-full text-center py-4">尚無收藏的照片，點擊上方按鈕新增第一張打卡照吧！</p>`;
-                return;
-            }
-
-            photos.forEach(photo => {
-                const card = document.createElement('div');
-                card.className = 'bg-slate-900 border border-slate-700 rounded-xl overflow-hidden shadow relative group';
-                card.innerHTML = `
-                    <img src="${photo.src}" alt="${photo.title}" class="w-full h-40 object-cover">
-                    <div class="p-3 flex justify-between items-center text-xs">
-                        <span class="font-bold text-slate-200 truncate mr-2">${photo.title}</span>
-                        <button onclick="deletePhoto(${photo.id})" class="text-rose-400 hover:text-rose-300">
+            expenses.forEach(exp => {
+                total += exp.amount;
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-washi/70 transition';
+                tr.innerHTML = `
+                    <td class="p-3 font-semibold text-cedar">${exp.day}</td>
+                    <td class="p-3">${exp.item}</td>
+                    <td class="p-3 font-mono">¥${exp.amount.toLocaleString()}</td>
+                    <td class="p-3"><span class="bg-washi border border-[#dcd5c5] text-cedar px-2 py-0.5 rounded">${exp.payer}</span></td>
+                    <td class="p-3 text-center">
+                        <button onclick="deleteExpense(${exp.id})" class="text-vermilion hover:opacity-75">
                             <i class="fa-solid fa-trash"></i>
                         </button>
-                    </div>
+                    </td>
                 `;
-                grid.appendChild(card);
+                tbody.appendChild(tr);
             });
+
+            const peopleCount = parseInt(document.getElementById('split-people-count').value) || 1;
+            document.getElementById('total-expense-val').innerText = `¥${total.toLocaleString()}`;
+            document.getElementById('per-person-val').innerText = `¥${Math.round(total / peopleCount).toLocaleString()}`;
         }
 
-        function addPhoto(e) {
-            e.preventDefault();
-            const title = document.getElementById('photo-title').value;
-            const fileInput = document.getElementById('photo-file');
-            const file = fileInput.files[0];
+        // ==========================================
+        // 5. DUAL PILGRIM CHECKLIST LOGIC
+        // ==========================================
+        const GEAR_STORAGE_KEY = 'kumano_2027_dual_pilgrim_gear_v1';
 
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const newPhoto = {
-                        id: Date.now(),
-                        title: title,
-                        src: e.target.result
-                    };
-                    photos.push(newPhoto);
-                    try {
-                        localStorage.setItem('kumano_photos', JSON.stringify(photos));
-                    } catch(err) {
-                        alert('照片儲存空間已滿，建議選擇較小張的照片！');
-                    }
-                    renderPhotos();
-                    document.getElementById('photo-title').value = '';
-                    fileInput.value = '';
-                };
-                reader.readAsDataURL(file);
-            }
+        const defaultGearItems = [
+            { id: 'doc-1', category: '朝聖證書與印章', title: '西班牙聖雅各之路證書', note: '本宮館申辦雙朝聖證書必備', checked: false },
+            { id: 'doc-2', category: '朝聖證書與印章', title: '熊野古道押印帳（集章本）', note: '大門坂／那智／速玉／本宮蓋章與審核', checked: false },
+            { id: 'doc-3', category: '朝聖證書與印章', title: '護照、原付款信用卡與 JR 車票', note: '售票機領票需原付款信用卡與護照', checked: false },
+            { id: 'doc-4', category: '朝聖證書與印章', title: '日圓現金（含零錢）', note: '巴士車資、置物櫃、參拜與擊鼓禮品', checked: false },
+
+            { id: 'rain-1', category: '雨具與山區保暖', title: '防水透氣外套或兩截式雨衣', note: '熊野山區與石階路防雨必備', checked: false },
+            { id: 'rain-2', category: '雨具與山區保暖', title: '健行背包防雨罩／防水內袋', note: '保護證書、集章本與電子設備', checked: false },
+            { id: 'rain-3', category: '雨具與山區保暖', title: '洋蔥式保暖層與防風外套', note: '3 月下旬早晚與山區溫差大', checked: false },
+            { id: 'rain-4', category: '雨具與山區保暖', title: '湯之峰過夜包與替換衣物', note: '大行李鎖新宮站時隨身攜帶', checked: false },
+
+            { id: 'hike-1', category: '健行裝備與隨身物', title: '止滑健行鞋／登山鞋與厚襪', note: '大門坂石階與發心門王子輕健行', checked: false },
+            { id: 'hike-2', category: '健行裝備與隨身物', title: '輕量健行背包（約 20–30L）', note: '適合 Day 2–Day 3 單日輕裝移動', checked: false },
+            { id: 'hike-3', category: '健行裝備與隨身物', title: '登山杖／護膝與個人常備藥', note: '發心門王子至本宮大社下坡路段輔助', checked: false },
+            { id: 'hike-4', category: '健行裝備與隨身物', title: '水壺／保溫瓶與行動電源', note: '沿途補水與離線地圖／時刻表續航', checked: false }
+        ];
+
+        let gearItems = JSON.parse(localStorage.getItem(GEAR_STORAGE_KEY));
+        if (!Array.isArray(gearItems) || gearItems.length === 0) {
+            gearItems = defaultGearItems.map(item => ({ ...item }));
+            localStorage.setItem(GEAR_STORAGE_KEY, JSON.stringify(gearItems));
         }
 
-        function deletePhoto(id) {
-            photos = photos.filter(p => p.id !== id);
-            localStorage.setItem('kumano_photos', JSON.stringify(photos));
-            renderPhotos();
+        function toggleGearItem(id) {
+            gearItems = gearItems.map(item =>
+                item.id === id ? { ...item, checked: !item.checked } : item
+            );
+            localStorage.setItem(GEAR_STORAGE_KEY, JSON.stringify(gearItems));
+            renderGearChecklist();
         }
 
-        // Initialize App
+        function resetGearChecklist() {
+            gearItems = defaultGearItems.map(item => ({ ...item, checked: false }));
+            localStorage.setItem(GEAR_STORAGE_KEY, JSON.stringify(gearItems));
+            renderGearChecklist();
+        }
+
+        function renderGearChecklist() {
+            const container = document.getElementById('gear-checklist-container');
+            if (!container) return;
+
+            const categories = ['朝聖證書與印章', '雨具與山區保暖', '健行裝備與隨身物'];
+            const categoryIcons = {
+                '朝聖證書與印章': 'fa-stamp text-cedar',
+                '雨具與山區保暖': 'fa-cloud-rain text-moss',
+                '健行裝備與隨身物': 'fa-person-hiking text-vermilion'
+            };
+
+            container.innerHTML = '';
+
+            categories.forEach(cat => {
+                const itemsInCat = gearItems.filter(item => item.category === cat);
+                const card = document.createElement('div');
+                card.className = 'bg-washi/80 p-4 rounded-xl border border-[#e3ddd0] space-y-3';
+
+                const header = document.createElement('div');
+                header.className = 'font-bold text-sm text-cedar flex items-center gap-2 border-b border-[#dcd5c5] pb-2';
+                header.innerHTML = `<i class="fa-solid ${categoryIcons[cat] || 'fa-check'}"></i><span>${cat}</span>`;
+                card.appendChild(header);
+
+                const list = document.createElement('div');
+                list.className = 'space-y-2';
+
+                itemsInCat.forEach(item => {
+                    const label = document.createElement('label');
+                    label.className = `flex items-start gap-2.5 p-2 rounded-lg cursor-pointer transition border ${
+                        item.checked
+                            ? 'bg-[#e7efe9] border-moss/30 text-mist'
+                            : 'bg-ivory border-[#e3ddd0] text-ink hover:border-cedar/40'
+                    }`;
+                    label.innerHTML = `
+                        <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleGearItem('${item.id}')" class="mt-0.5 h-4 w-4 accent-[#1f3a2d] rounded cursor-pointer shrink-0">
+                        <div class="text-xs leading-snug">
+                            <div class="font-semibold ${item.checked ? 'line-through text-mist' : 'text-ink'}">${item.title}</div>
+                            ${item.note ? `<div class="text-[11px] text-mist mt-0.5">${item.note}</div>` : ''}
+                        </div>
+                    `;
+                    list.appendChild(label);
+                });
+
+                card.appendChild(list);
+                container.appendChild(card);
+            });
+
+            const totalCount = gearItems.length;
+            const checkedCount = gearItems.filter(item => item.checked).length;
+            const percent = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+
+            const progressText = document.getElementById('gear-progress-text');
+            const progressBar = document.getElementById('gear-progress-bar');
+            if (progressText) progressText.innerText = `${checkedCount} / ${totalCount} 項 (${percent}%)`;
+            if (progressBar) progressBar.style.width = `${percent}%`;
+        }
+
+        // Initialize on page load
         document.addEventListener('DOMContentLoaded', () => {
-            initDayStatuses();
+            loadAllWeather();
+            renderCheckins();
             renderExpenses();
-            renderPhotos();
+            renderGearChecklist();
         });
     </script>
 </body>
 </html>
+
+
